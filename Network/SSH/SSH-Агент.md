@@ -284,7 +284,7 @@ eval "$(ssh-agent -s -t 1h)"; ssh-add /opt/root/.ssh/id_ed25519
 | Агент | Чем хорош | Как подключить |
 | :--- | :--- | :--- |
 | **gpg-agent** | SSH-ключ на OpenPGP-смарткарте или YubiKey (OpenPGP-апплет), единый pinentry | `enable-ssh-support` в `~/.gnupg/gpg-agent.conf`, `export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)` |
-| **KeePassXC** | Ключи лежат в базе паролей и попадают в агент при её открытии, а при блокировке базы убираются | «Настройки → SSH-агент» + вкладка «SSH Agent» у записи с вложенным ключом |
+| **[KeePassXC](../../Security/Privacy/KeePassXC.md)** | При соответствующей настройке ключи из базы передаются существующему агенту при открытии и удаляются из него при блокировке | «Настройки → SSH-агент» + вкладка «SSH Agent» у записи с вложенным ключом |
 | **gnome-keyring / gcr-ssh-agent** | Встроен в GNOME, разблокируется паролем входа | обычно уже активен в GNOME |
 | **FIDO-ключи (`ed25519-sk`)** | Приватный ключ вообще не покидает токен, каждая подпись требует касания | `ssh-keygen -t ed25519-sk -O resident`, затем `ssh-add -K` |
 
