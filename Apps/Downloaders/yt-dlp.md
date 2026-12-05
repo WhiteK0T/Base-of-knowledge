@@ -12,6 +12,8 @@ tags:
 
 # ⬇️ yt-dlp — движок загрузки видео (CLI)
 
+См. также [Stream Tube](../Stream-Tube.md) — настольный клиент YouTube, использующий yt-dlp для загрузок.
+
 [**yt-dlp**](https://github.com/yt-dlp/yt-dlp) (лицензия **Unlicense**, Python) — поддерживаемый форк youtube-dl и фактический **стандарт** для скачивания видео из 1000+ сайтов. Это **движок**, поверх которого работает большинство GUI-качалок (VidBee, Open Video Downloader, ytDownloader, Tartube, Seal). Быстро обновляется и обходит блокировки YouTube — поэтому надёжнее веб-сервисов.
 
 ## 📦 Установка
