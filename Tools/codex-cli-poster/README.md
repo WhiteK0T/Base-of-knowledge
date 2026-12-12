@@ -12,7 +12,7 @@ tags:
 
 # 🖼️ codex-cli-poster — генератор постера-шпаргалки Codex CLI
 
-Скрипт [`poster.py`](poster.py) собирает постер **2560×1440** для заметки [Codex CLI — шпаргалка команд](../../AI/Agents/Codex%20CLI%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md) и кладёт его в `Cache/Codex-CLI/codex-cli-cheatsheet-2560x1440.png`.
+Скрипт [`poster.py`](poster.py) собирает постер **2560×1440** для заметки [Codex CLI — шпаргалка команд](../../AI/Agents/Codex/Codex%20CLI%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md) и кладёт его в `Cache/Codex-CLI/codex-cli-cheatsheet-2560x1440.png`.
 
 Движок и оформление взяты из [claude-code-poster](../claude-code-poster/README.md):
 - цветные шапки блоков с иконками, светлые подложки;

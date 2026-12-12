@@ -18,7 +18,7 @@ tags:
 
 # 🧠 Obsidian Mind — постоянная память для ИИ-агентов в Obsidian-хранилище
 
-**Obsidian Mind** ([github.com/breferrari/obsidian-mind](https://github.com/breferrari/obsidian-mind)) — **шаблон Obsidian-хранилища**, который даёт кодинг-агентам память между сессиями. Полная поддержка — у [Claude Code](../../Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md), для Codex CLI и Gemini CLI работают те же хуки и команды.
+**Obsidian Mind** ([github.com/breferrari/obsidian-mind](https://github.com/breferrari/obsidian-mind)) — **шаблон Obsidian-хранилища**, который даёт кодинг-агентам память между сессиями. Полная поддержка — у [Claude Code](../../Claude/Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md), для Codex CLI и Gemini CLI работают те же хуки и команды.
 
 Как это работает:
 - в начале сессии агент получает контекст: цели, активные проекты, свежие изменения, открытые задачи;
@@ -135,7 +135,7 @@ node --experimental-strip-types .scripts/qmd-bootstrap.ts
 
 - Другой «постоянный vault» для агента (ресёрч): [Hyper Research (hyperresearch)](../../../Skills/Hyper%20Research%20%28hyperresearch%29%20%E2%80%94%20%D1%81%D0%BA%D0%B8%D0%BB%D0%BB%20%D0%B3%D0%BB%D1%83%D0%B1%D0%BE%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B5%D1%81%D1%91%D1%80%D1%87%D0%B0%20%D0%B4%D0%BB%D1%8F%20Claude%20Code%20%2816-%D1%88%D0%B0%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D0%B0%D0%B9%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD%2C%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%20%D1%86%D0%B8%D1%82%D0%B0%D1%82%2C%20%D0%BF%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9%20vault%29.md)
 - Память через MCP-сервер с SQLite и графом: [Memora](Memora%20%28agentic-box%29%20%E2%80%94%20%D0%BF%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D1%87%D0%B5%D1%80%D0%B5%D0%B7%20MCP.md)
-- Агент с упором на долгую память: [MiMo Code (Xiaomi)](../../MiMo%20Code%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20AI-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BE%D0%B4%D0%B0%20%D1%81%20%D0%B4%D0%BE%D0%BB%D0%B3%D0%BE%D0%B9%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C%D1%8E%20%28Xiaomi%29.md) · Базовый [Claude Code — гайд](../../Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md)
+- Агент с упором на долгую память: [MiMo Code (Xiaomi)](../../MiMo%20Code%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20AI-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BE%D0%B4%D0%B0%20%D1%81%20%D0%B4%D0%BE%D0%BB%D0%B3%D0%BE%D0%B9%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C%D1%8E%20%28Xiaomi%29.md) · Базовый [Claude Code — гайд](../../Claude/Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md)
 
 ## 🔗 Ссылки
 

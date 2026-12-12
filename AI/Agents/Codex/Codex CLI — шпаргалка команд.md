@@ -18,17 +18,17 @@ tags:
 
 Плотная выжимка по разделам: клавиши, команды, права, конфиги, флаги. Всё сверено 27.10.2026 с документацией learn.chatgpt.com и исходниками релиза **0.164.0**.
 
-Полный разбор — в [гайде](Codex%20CLI%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md). Установка, тарифы и песочница — в [обзоре](Codex%20CLI%20%28OpenAI%29%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.md). То же для Claude Code — [шпаргалка Claude Code](Claude%20Code%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md).
+Полный разбор — в [гайде](Codex%20CLI%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md). Установка, тарифы и песочница — в [обзоре](Codex%20CLI%20%28OpenAI%29%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.md). То же для Claude Code — [шпаргалка Claude Code](../Claude/Claude%20Code%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md).
 
 ## 🖼️ Постер для второго монитора
 
-![Codex CLI — шпаргалка, 2560x1440](../../Cache/Codex-CLI/codex-cli-cheatsheet-2560x1440.png)
+![Codex CLI — шпаргалка, 2560x1440](../../../Cache/Codex-CLI/codex-cli-cheatsheet-2560x1440.png)
 
 Постер собран из этой же заметки под **2560×1440 (2K/QHD)**, около 870 КБ, по документации и исходникам на 27.10.2026. Файл: `Cache/Codex-CLI/codex-cli-cheatsheet-2560x1440.png`.
 
-Оформление — как у [постера Claude Code](Claude%20Code%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md): цветные шапки блоков с иконками, светлая подложка того же оттенка, клавиши «кнопками», курсивные подзаголовки с линией, моноширинный жирный для команд. Шрифты — Inter и JetBrains Mono. Синий бейдж **EXP** отмечает экспериментальное или бету.
+Оформление — как у [постера Claude Code](../Claude/Claude%20Code%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md): цветные шапки блоков с иконками, светлая подложка того же оттенка, клавиши «кнопками», курсивные подзаголовки с линией, моноширинный жирный для команд. Шрифты — Inter и JetBrains Mono. Синий бейдж **EXP** отмечает экспериментальное или бету.
 
-Собирается скриптом [`Tools/codex-cli-poster/poster.py`](../../Tools/codex-cli-poster/README.md): после правок шпаргалки обновите в нём `BLOCKS` и перезапустите.
+Собирается скриптом [`Tools/codex-cli-poster/poster.py`](../../../Tools/codex-cli-poster/README.md): после правок шпаргалки обновите в нём `BLOCKS` и перезапустите.
 
 ---
 
@@ -313,6 +313,6 @@ tags:
 ## 🔗 Ссылки
 
 - Документация: [команды и флаги](https://learn.chatgpt.com/docs/developer-commands?surface=cli) · [настройка интерфейса](https://learn.chatgpt.com/docs/cli-customization) · [песочница и одобрения](https://learn.chatgpt.com/docs/agent-approvals-security) · [справочник конфига](https://learn.chatgpt.com/docs/config-file/config-reference)
-- Связанные: [Codex CLI — обзор](Codex%20CLI%20%28OpenAI%29%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.md) · [Codex CLI — гайд](Codex%20CLI%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md) · [Claude Code — шпаргалка команд](Claude%20Code%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md) · [Сводная таблица AI-агентов](%D0%A1%D0%B2%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F%20%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0%20AI-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%28%D0%BE%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8C%202026%29.md)
+- Связанные: [Codex CLI — обзор](Codex%20CLI%20%28OpenAI%29%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.md) · [Codex CLI — гайд](Codex%20CLI%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md) · [Claude Code — шпаргалка команд](../Claude/Claude%20Code%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md) · [Сводная таблица AI-агентов](../%D0%A1%D0%B2%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F%20%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0%20AI-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%28%D0%BE%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8C%202026%29.md)
 
 #AI #Codex #CLI #Шпаргалка

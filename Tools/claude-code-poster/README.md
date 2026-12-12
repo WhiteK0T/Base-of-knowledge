@@ -12,7 +12,7 @@ tags:
 
 # 🖼️ claude-code-poster — генератор постера-шпаргалки Claude Code
 
-Скрипт [`poster.py`](poster.py) собирает постер **2560×1440** для заметки [Claude Code — шпаргалка команд](../../AI/Agents/Claude%20Code%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md) и кладёт его в `Cache/Claude-Code/claude-code-cheatsheet-2560x1440.png`.
+Скрипт [`poster.py`](poster.py) собирает постер **2560×1440** для заметки [Claude Code — шпаргалка команд](../../AI/Agents/Claude/Claude%20Code%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md) и кладёт его в `Cache/Claude-Code/claude-code-cheatsheet-2560x1440.png`.
 
 Оформление повторяет исходную шпаргалку из [поста «Не баг, а фича»](https://t.me/bugnotfeature/27215): цвета шапок и подложек сняты с оригинала по пикселям, клавиши нарисованы «кнопками», подзаголовки курсивом с линией, команды моноширинным жирным, новые пункты помечены красным бейджем **NEW**. Шрифты — Inter и JetBrains Mono.
 

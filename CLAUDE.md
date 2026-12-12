@@ -28,6 +28,7 @@ Top-level folders group notes by domain, e.g. `AI/`, `VCS/`, `Network/`, `Linux/
 | Remote-desktop / remote-support apps (RustDesk, AnyDesk, TeamViewer, ScreenConnect) | `Apps/Remote-Access/` | the owner's own deployment of such tools is a private note — see below |
 | Git, forges, CI, trackers | `VCS/Git/`, `VCS/GitHub/`, `VCS/GitLab/`, `VCS/Forgejo-Gitea/`, `VCS/CI/`, `VCS/Trackers/` (incl. the `Jira/` series) | a forge's own issues/CI features go to that forge's folder; README section «🔧 VCS и трекеры» |
 | Big skill collections | `AI/Skills/<author>/` (`addyosmani/`, `mattpocock/`, `pstack/`) | single skills from other authors stay flat in `AI/Skills/` |
+| Notes about one specific agent: Claude Code, Claude in Chrome, Claude Ship and derivatives of Claude Code; Codex CLI; Hermes Agent | `AI/Agents/Claude/`, `AI/Agents/Codex/`, `AI/Agents/Hermes/` | other agents, agent comparisons and round-ups stay flat in `AI/Agents/`; tooling around agents stays in `AI/Agents/Tooling/`. README lines «Claude Code», «Codex CLI», «AI-агенты» |
 | AI skills / MCP for reverse engineering | `Security/Reverse-Engineering/AI/` | classic RE tools one level up; README bullet goes in the «Реверс-инжиниринг / RE» line, not «Skills». Web-API reverse tools that generate clients stay in `AI/Agents/Tooling/` with a cross-link |
 | Temporary files that must sit inside the project | `temp/` | ignored by git as a whole (`/temp/`); not present after a fresh clone — `mkdir temp` |
 
@@ -37,8 +38,8 @@ When a note moves one level deeper or elsewhere, fix the relative links inside i
 
 **`Tools/` — vault tooling, not notes about tools:** scripts that *produce material for the vault itself* (poster/image/cheatsheet generators and similar helpers). One subfolder per tool: the script plus a `README.md` note (normal frontmatter, Russian) explaining what it builds, how to run it and its dependencies per platform. Generated output still goes to `Cache/`, mirroring the note it belongs to. Downloaded assets (fonts etc.) are cached outside the repo, never committed. Notes *about* third-party tools stay in their topic domains (`Apps/`, `AI/`, …).
 
-- `Tools/claude-code-poster/poster.py` builds `Cache/Claude-Code/claude-code-cheatsheet-2560x1440.png` for `AI/Agents/Claude Code — шпаргалка команд.md`. Its design copies the original cheatsheet from https://t.me/bugnotfeature/27215 (header/body colors sampled from it). When the cheatsheet note changes, update `BLOCKS` in the script and regenerate the poster with it instead of drawing a new one by hand.
-- `Tools/codex-cli-poster/poster.py` builds `Cache/Codex-CLI/codex-cli-cheatsheet-2560x1440.png` for `AI/Agents/Codex CLI — шпаргалка команд.md` with the same engine and design as claude-code-poster (blue `EXP` badge marks experimental/beta items). When the Codex cheatsheet changes, update `BLOCKS` there and regenerate.
+- `Tools/claude-code-poster/poster.py` builds `Cache/Claude-Code/claude-code-cheatsheet-2560x1440.png` for `AI/Agents/Claude/Claude Code — шпаргалка команд.md`. Its design copies the original cheatsheet from https://t.me/bugnotfeature/27215 (header/body colors sampled from it). When the cheatsheet note changes, update `BLOCKS` in the script and regenerate the poster with it instead of drawing a new one by hand.
+- `Tools/codex-cli-poster/poster.py` builds `Cache/Codex-CLI/codex-cli-cheatsheet-2560x1440.png` for `AI/Agents/Codex/Codex CLI — шпаргалка команд.md` with the same engine and design as claude-code-poster (blue `EXP` badge marks experimental/beta items). When the Codex cheatsheet changes, update `BLOCKS` there and regenerate.
 
 Two special folders:
 

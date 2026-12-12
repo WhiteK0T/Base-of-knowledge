@@ -248,6 +248,6 @@ budget:
 - Цены Managed Agents: https://platform.claude.com/docs/en/about-claude/pricing#claude-managed-agents-pricing
 - Исходный пост: https://t.me/bugnotfeature/28408
 
-Связанные заметки: [Getting Started with Loops (Anthropic) — 4 типа циклов для агентов](../Loops/Getting%20Started%20with%20Loops%20%28Anthropic%29%20%E2%80%94%204%20%D1%82%D0%B8%D0%BF%D0%B0%20%D1%86%D0%B8%D0%BA%D0%BB%D0%BE%D0%B2%20%D0%B4%D0%BB%D1%8F%20%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%28goal%2C%20loop%2C%20schedule%29.md), [Claude Code — гайд](../Agents/Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md), [MCP — серверы Model Context Protocol](../Agents/Tooling/MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B%20Model%20Context%20Protocol.md).
+Связанные заметки: [Getting Started with Loops (Anthropic) — 4 типа циклов для агентов](../Loops/Getting%20Started%20with%20Loops%20%28Anthropic%29%20%E2%80%94%204%20%D1%82%D0%B8%D0%BF%D0%B0%20%D1%86%D0%B8%D0%BA%D0%BB%D0%BE%D0%B2%20%D0%B4%D0%BB%D1%8F%20%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%28goal%2C%20loop%2C%20schedule%29.md), [Claude Code — гайд](../Agents/Claude/Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md), [MCP — серверы Model Context Protocol](../Agents/Tooling/MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B%20Model%20Context%20Protocol.md).
 
 #AI #Агенты #Автоматизация #Claude_Managed_Agents #Claude_API

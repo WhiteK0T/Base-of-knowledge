@@ -16,7 +16,7 @@ tags:
 
 # 🎨 ux-ui-agent-skills — плагин Claude Code «дизайн-архитектор»
 
-**ux-ui-agent-skills** ([github.com/plugin87/ux-ui-agent-skills](https://github.com/plugin87/ux-ui-agent-skills), MIT, v2.10.0, ~1.3k★) — **не «библиотека дизайна для любого ИИ», а плагин/кит для [Claude Code](../Agents/Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md)**: чистый **слой знаний и инструкций** (без своего рантайма и зависимостей), который превращает агента в «сеньор-дизайн-архитектора». Внутри — **138 брендовых дизайн-систем**, DTCG-токены, 50+ спецификаций компонентов, **19 запускаемых скиллов**, 5 команд и агент `design-critic`. Автор — **Thientan Soparat** ([@plugin87](https://github.com/plugin87)).
+**ux-ui-agent-skills** ([github.com/plugin87/ux-ui-agent-skills](https://github.com/plugin87/ux-ui-agent-skills), MIT, v2.10.0, ~1.3k★) — **не «библиотека дизайна для любого ИИ», а плагин/кит для [Claude Code](../Agents/Claude/Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md)**: чистый **слой знаний и инструкций** (без своего рантайма и зависимостей), который превращает агента в «сеньор-дизайн-архитектора». Внутри — **138 брендовых дизайн-систем**, DTCG-токены, 50+ спецификаций компонентов, **19 запускаемых скиллов**, 5 команд и агент `design-critic`. Автор — **Thientan Soparat** ([@plugin87](https://github.com/plugin87)).
 
 > [!warning] Отделяем факты от рекламы поста
 > | Заявление поста | Реально |

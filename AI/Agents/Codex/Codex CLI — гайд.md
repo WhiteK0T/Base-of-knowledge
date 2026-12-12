@@ -24,8 +24,8 @@ tags:
 > [!info] Связанные заметки
 > - [Codex CLI — обзор](Codex%20CLI%20%28OpenAI%29%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.md) — установка, вход и тарифы, песочница, `codex exec`;
 > - [Codex CLI — шпаргалка команд](Codex%20CLI%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md) — быстрый справочник;
-> - [Claude Code — гайд](Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md) — аналог у Anthropic;
-> - [Сводная таблица AI-агентов](%D0%A1%D0%B2%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F%20%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0%20AI-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%28%D0%BE%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8C%202026%29.md) — сравнение с другими агентами.
+> - [Claude Code — гайд](../Claude/Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md) — аналог у Anthropic;
+> - [Сводная таблица AI-агентов](../%D0%A1%D0%B2%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F%20%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0%20AI-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%28%D0%BE%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8C%202026%29.md) — сравнение с другими агентами.
 
 ## 🚀 Базовый цикл работы
 
@@ -126,7 +126,7 @@ tags:
 - **MCP:**
   - подключить локальный сервер — `codex mcp add <имя> -- <команда>`;
   - HTTP-сервер — `codex mcp add <имя> --url <URL>`;
-  - в сессии — `/mcp` (`/mcp verbose` — подробности, `/mcp login <имя>` — OAuth). Подробнее — [MCP — серверы Model Context Protocol](Tooling/MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B%20Model%20Context%20Protocol.md).
+  - в сессии — `/mcp` (`/mcp verbose` — подробности, `/mcp login <имя>` — OAuth). Подробнее — [MCP — серверы Model Context Protocol](../Tooling/MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B%20Model%20Context%20Protocol.md).
 - **Субагенты:**
   - встроенные — `default`, `worker` (реализация) и `explorer` (чтение кода);
   - свои — TOML-файлы в `.codex/agents/` или `~/.codex/agents/` с полями `name`, `description` и `developer_instructions`, по желанию свои модель и уровень reasoning;
