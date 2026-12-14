@@ -196,7 +196,7 @@ ollama run qwen4:35b-a3b
 ### Альтернативные движки (Strata, Basalt, Unsloth Desktop)
 
 - **Unsloth Desktop / CLI (`unsloth run`):** сам выносит энграмму на SSD, включает MTP (глубина 2) и `--moe-cache-mib`, выставляет сэмплинг под выбранный режим.
-- **Basalt (≥ 0.7.0):** на видеокартах NVIDIA Blackwell (RTX 50-й серии) с NVFP4-квантованием экспертов и 16-битными активациями выдаёт в разы более высокую скорость, чем `llama.cpp`.
+- **[Basalt](../Local-LLM/Basalt%20%E2%80%94%20%D0%BB%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%B2%D0%B8%D0%B6%D0%BE%D0%BA%20%D0%B8%D0%BD%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%81%D0%B0%20%D0%BF%D0%BE%D0%B4%20NVIDIA%20Blackwell%20%28NVFP4%2C%20Qwen4-35B-A3B%2C%20OpenAI%20%D0%B8%20Anthropic%20API%29.md) (≥ 0.7.0):** на видеокартах NVIDIA Blackwell (RTX 50-й серии) с NVFP4-квантованием экспертов и 16-битными активациями выдаёт в разы более высокую скорость, чем `llama.cpp`.
 - **[Strata](../Local-LLM/Strata%20%E2%80%94%20%D0%B4%D0%B2%D0%B8%D0%B6%D0%BE%D0%BA%20%D0%B4%D0%BB%D1%8F%20Qwen3.8-Flash-Next%20%28125B%20MoE%29%20%D0%BD%D0%B0%20%D0%B8%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%BA%D0%B0%D1%80%D1%82%D0%B5%2012%20%D0%93%D0%91%20%28%2B32%E2%80%9364%20%D0%93%D0%91%20RAM%29%2C%20API%20OpenAI%20%D0%B8%20Anthropic.md):** специализированный движок под семейство Qwen3.8/Qwen4 с динамической подгрузкой энграммы с диска.
 - **Общий шлюз:** OpenAI-совместимый `/v1/chat/completions` от любого из движков заводится в [LiteLLM](../ProxyLLM/LiteLLM%20%E2%80%94%20%D0%B5%D0%B4%D0%B8%D0%BD%D1%8B%D0%B9%20%D1%88%D0%BB%D1%8E%D0%B7%20%28proxy%29%20%D0%BA%20100%2B%20LLM.md) для подключения кодинг-агентов.
 
