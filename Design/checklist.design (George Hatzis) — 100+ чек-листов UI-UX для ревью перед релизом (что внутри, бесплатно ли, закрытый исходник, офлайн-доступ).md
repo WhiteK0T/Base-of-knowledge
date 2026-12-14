@@ -123,6 +123,7 @@ checklist.design закрыт и живёт только в вебе. Если �
 
 ## Ссылки
 
+- [awesome-design-md — примеры описания цветов, типографики и состояний компонентов для ИИ-агентов](awesome-design-md%20%28VoltAgent%29%20%E2%80%94%20%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D1%8F%20DESIGN.md%20%D0%B4%D0%BB%D1%8F%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%28%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20%D0%B1%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%29.md)
 - Сайт: <https://www.checklist.design/>
 - Раздел компонентов: <https://www.checklist.design/category-components>
 - Анонс от автора (Medium): <https://medium.com/@hatzis/launching-checklist-design-a-collection-of-the-best-ux-and-ui-practices-575ecaee9259>
