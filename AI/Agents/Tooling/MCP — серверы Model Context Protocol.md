@@ -109,6 +109,6 @@ claude mcp remove github # удалить
 - `MAX_MCP_OUTPUT_TOKENS` — лимит на размер вывода инструмента (предупреждение от 10 000 токенов).
 - В окружении stdio-сервера Claude Code задаёт `CLAUDE_PROJECT_DIR` (корень проекта).
 
-См. также: [Claude Code — гайд](../Claude/Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md), [Claude Code — шпаргалка команд](../Claude/Claude%20Code%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md).
+См. также: [Claude Code — гайд](../Claude/Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md), [Claude Code — шпаргалка команд](../Claude/Claude%20Code%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md), [Deft — MCP-сервер для поиска и чтения UI-скиллов](../../Skills/Deft%20%28usedeft.dev%29%20%E2%80%94%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%20UI-%D1%81%D0%BA%D0%B8%D0%BB%D0%BB%D0%BE%D0%B2%20%D0%B4%D0%BB%D1%8F%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B8%20read-only%20MCP-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80.md).
 
 #AI #MCP #Claude_Code #Инструменты

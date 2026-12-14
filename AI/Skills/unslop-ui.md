@@ -50,6 +50,8 @@ tags:
 
 Для описания палитры, типографики и компонентов проекта пригодятся [примеры `DESIGN.md` из коллекции VoltAgent](../../Design/awesome-design-md%20%28VoltAgent%29%20%E2%80%94%20%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D1%8F%20DESIGN.md%20%D0%B4%D0%BB%D1%8F%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%28%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20%D0%B1%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%29.md).
 
+Для точечной проверки вёрстки, анимаций и доступности можно подобрать скилл в [каталоге Deft](Deft%20%28usedeft.dev%29%20%E2%80%94%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%20UI-%D1%81%D0%BA%D0%B8%D0%BB%D0%BB%D0%BE%D0%B2%20%D0%B4%D0%BB%D1%8F%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B8%20read-only%20MCP-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80.md).
+
 ## Sources
 
 [1] https://t.me/bugnotfeature/29158
