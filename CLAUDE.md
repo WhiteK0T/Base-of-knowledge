@@ -30,6 +30,7 @@ Top-level folders group notes by domain, e.g. `AI/`, `VCS/`, `Network/`, `Linux/
 | Big skill collections | `AI/Skills/<author>/` (`addyosmani/`, `mattpocock/`, `pstack/`) | single skills from other authors stay flat in `AI/Skills/` |
 | Notes about one specific agent: Claude Code, Claude in Chrome, Claude Ship and derivatives of Claude Code; Codex CLI; Hermes Agent | `AI/Agents/Claude/`, `AI/Agents/Codex/`, `AI/Agents/Hermes/` | other agents, agent comparisons and round-ups stay flat in `AI/Agents/`; tooling around agents stays in `AI/Agents/Tooling/`. README lines «Claude Code», «Codex CLI», «Hermes Agent», «AI-агенты» |
 | AI skills / MCP for reverse engineering | `Security/Reverse-Engineering/AI/` | classic RE tools one level up; README bullet goes in the «Реверс-инжиниринг / RE» line, not «Skills». Web-API reverse tools that generate clients stay in `AI/Agents/Tooling/` with a cross-link |
+| Vulnerabilities in device firmware and hardware platforms (router Wi-Fi drivers, embedded stacks, chip-level bugs) | `Security/Vulns/Hardware/` | notes about a specific router model — its hardware, firmware options, flashing — stay in `Hardware/Routers/`; README line «CVE / прошивки устройств» |
 | Temporary files that must sit inside the project | `temp/` | ignored by git as a whole (`/temp/`); not present after a fresh clone — `mkdir temp` |
 
 When a note moves one level deeper or elsewhere, fix the relative links inside it and every link pointing to it (README, sibling notes, Education notes).
