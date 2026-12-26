@@ -1,10 +1,12 @@
 ---
 создал заметку: 2026-06-16T14:00:00
+обновлено: 2026-12-27
 author: WhiteK0T
 tags:
   - Terminal
   - Rio
   - WebGPU
+  - Vulkan
   - Rust
   - Linux
 Источник:
@@ -12,279 +14,263 @@ tags:
   - https://rioterm.com/docs/config
   - https://rioterm.com/changelog
   - https://github.com/raphamorim/rio
+  - https://github.com/raphamorim/rio/releases/tag/v0.6.0
+  - https://github.com/raphamorim/rio/blob/v0.6.0/CHANGELOG.md
   - https://github.com/gentoo/guru/tree/master/x11-terms/rio
   - https://itshaman.ru/news/software/rio-bystryi-terminal-s-podderzhkoi-webgpu-dlya-linux
 ---
 
 # 🌊 Rio — быстрый GPU-терминал на Rust
 
-**Rio** ([rioterm.com](https://rioterm.com), [github.com/raphamorim/rio](https://github.com/raphamorim/rio)) — кроссплатформенный аппаратно-ускоренный эмулятор терминала на **Rust**. Автор — Raphael Amorim, репозиторий создан 05.10.2022, первый релиз `v0.0.3` — 19.05.2023. От «голого» [Alacritty](Alacritty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20OpenGL%20%28%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%29.md) отличается тем, что из коробки умеет **вкладки и сплиты**, оставаясь быстрым GPU-терминалом с текстовым конфигом.
+**[Rio](https://rioterm.com)** — кроссплатформенный эмулятор терминала на Rust с лицензией MIT. Автор — Raphael Amorim. В одном окне можно открыть несколько вкладок, разделить вкладку на панели и вызвать отдельный выпадающий терминал в режиме Quake. Настройки хранятся в текстовом файле `config.toml`.
 
-> [!info] Состояние на 08.09.2026 (сверено по репозиторию)
-> | | |
-> | :--- | :--- |
-> | Актуальный релиз | **v0.5.27** от 30.08.2026 |
-> | Звёзд / форков / открытых issue | 7 468 · 344 · **294** |
-> | Лицензия / язык | MIT · Rust |
-> | Последний коммит | 08.09.2026 — разработка идёт очень активно |
-
-## ⏱️ Если у тебя 0.4.4 — ты отстал на 31 релиз
-
-`v0.4.4` вышел **12.05.2026**. Между ним и текущим `v0.5.27` — **31 стабильный релиз** за ~3,5 месяца. Обновляться стоит: в этот промежуток попали и крупные новые возможности, и починка вещей, которые в 0.4.4 просто сломаны.
-
-> [!warning] Темп релизов — это и плюс, и минус
-> Пример августа 2026: `0.5.9`, `0.5.10`, `0.5.11`, `0.5.12`, `0.5.13` вышли **за два дня** (4–5 августа). При этом в нумерации **пропущены** `0.4.8`, `0.5.4`, `0.5.6`, `0.5.7`, `0.5.17` — релизы отзывались. Плюс 294 открытых issue. Rio — быстро развивающийся проект, а не «поставил и забыл»: если нужна предсказуемость, [Alacritty](Alacritty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20OpenGL%20%28%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%29.md) или [Konsole](Konsole%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20KDE%20%28%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D0%B8%2C%20split-view%2C%20Qt%29.md) спокойнее.
-
-### Что появилось после 0.4.4
-
-| Версия | Что важного |
-| :--- | :--- |
-| **0.4.11** (20.07) | Большой блок починок шрифтов: сброс кэшей глифов при смене шрифта (раньше после перезагрузки конфига оставалась старая метрика или падение), правильный выбор лица в `.ttc`-коллекциях, приоритет заданного bold над метаданными веса. Заработала и стала перезагружаться на лету `fonts.features`. Починены `ctrl+цифра` и `ctrl+знак` (Rio сам считает управляющий байт: `ctrl+6` → `0x1E`). `[bindings]` перезагружаются без перезапуска окна. Исправлен шрифт, менявшийся **на два шага** за нажатие |
-| **0.4.12** (22.07) | **Quake-режим** — выпадающий терминал по системному хоткею. **Shell integration** через OSC 133 (семантические зоны промпта), OSC 1337 `SetUserVar`. Полностью восстановлены Sixel и iTerm2-картинки с корректным поведением в скроллбэке |
-| **0.5.0** (27.07) | Ядро вынесено в отдельные библиотеки **`rio-vt`** (VT-конечный автомат без рендерера) и **`librio`** (C ABI для встраивания). Новые действия `ToggleQuake`, `ScrollToPrevPrompt`, `ScrollToNextPrompt`. Колесо мыши прокручивает одну строку за щелчок (раньше требовалось два). `scroll.multiplier`, `window.quake-*-percentage` |
-| **0.5.3** (31.07) | **Ускорение движка ~2,7×** на обычном тексте (865 → 2305 МиБ/с), 3× на CJK и эмодзи (243 → 723 МиБ/с), 1,5× на перерисовке TUI. Измерено [rio-vt-benchmark](https://github.com/raphamorim/rio-vt-benchmark) |
-| **0.5.5** (01.08) | Починен эхо-лаг ввода 150–200 мс в TUI с синхронизированным выводом (mode 2026) через Windows ConPTY |
-
-> [!tip] Практический вывод для 0.4.4
-> Если пользуешься лигатурами, Nerd Font, CJK-шрифтами или вариативными шрифтами — обновление обязательно: почти весь этот пласт починен только в **0.4.11**. Плюс `ctrl+цифра` в TUI-программах до 0.4.11 работал неправильно.
-
-## 🧩 Чем рендерит — и почему «WebGPU» уже неточно
-
-Исторически Rio продвигался как терминал на **WebGPU** (wgpu), и в старых версиях так и было. В 0.5.x архитектура изменилась. Из `sugarloaf/Cargo.toml` (v0.5.27):
-
-```toml
-# Pull in `wgpu` + the librashader filter chain. Required on Windows
-# and WASM (no native backend yet); optional on Linux + macOS where
-# the native Vulkan / Metal backends cover everything except the
-# librashader CRT/scanline filters.
-wgpu = [ "dep:wgpu", ... ]
-```
-
-А в `frontends/rioterm/Cargo.toml`:
-
-```toml
-[features]
-default = ["wayland", "x11"]     # wgpu в default НЕ входит
-```
-
-То есть на Linux по умолчанию работает **нативный Vulkan**, а не wgpu; wgpu обязателен только для Windows и WASM. Перечень бэкендов в `rio-backend/src/config/renderer.rs` — всего три варианта:
-
-```rust
-pub enum Backend {
-    #[cfg(target_os = "macos")] Metal,   // нативный Metal
-    Vulkan,                              // нативный на Linux, wgpu-Vulkan в остальных случаях
-    Webgpu,                              // «зонтик» wgpu: Metal/Vulkan/DX12/GL/WebGPU
-}
-```
-
-> [!caution] Значений `Automatic`, `Dx12` и `GL` в конфиге **нет**
-> Их часто приводят в старых статьях (и в предыдущей редакции этой заметки). Такого варианта не существует: умолчание задаётся атрибутом `#[cfg_attr(target_os = "linux", default)]` на `Vulkan`, а роль «выбери сам» играет `Webgpu`. Если написать `backend = "GL"`, значение просто не разберётся.
+> [!info] Какой пример конфига взять
+> На 27.12.2026 в [GitHub Releases](https://github.com/raphamorim/rio/releases/tag/v0.6.0) уже есть **0.6.0** от 26 декабря. В [Arch Extra](https://archlinux.org/packages/extra/x86_64/rio/), [Gentoo GURU](https://github.com/gentoo/guru/tree/master/x11-terms/rio) и [Flathub](https://flathub.org/apps/com.rioterm.Rio) пока **0.5.32**. Посмотри версию через `rio --version`. Первый пример подходит обеим версиям, второй дополняет его для 0.6.0.
 
 ## ✨ Возможности
 
-- **Вкладки и сплиты** (`navigation.mode`: `Tab` / `NativeTab` (только macOS) / `Plain`, `use-split`).
-- **Quake-режим** — выпадающий терминал (с 0.4.12), действие `ToggleQuake`.
-- **Shell integration** через OSC 133: прыжки по промптам `ScrollToPrevPrompt` / `ScrollToNextPrompt`.
-- Лигатуры и тонкая настройка OpenType-фич: `fonts.features = ["-calt", "-liga"]` **выключает** лигатуры.
-- Картинки: **Sixel**, протоколы **iTerm2** и **Kitty**.
-- **Vi-режим**, поиск, палитра команд, прозрачность, размытие фона, фоновое изображение.
-- **RetroArch/librashader-шейдеры** (CRT-фильтры) через `renderer.filters` — ⚠️ только в сборке с фичей `wgpu`, см. раздел про Gentoo.
-- Экспериментальный **CPU-рендерер** `renderer.use-cpu` (tiny-skia) — без картинок, GPU-фильтров и скруглений.
-- Горячая перезагрузка конфига, нативные ARM64-сборки.
+- **Вкладки и сплиты.** В одной панели можно запустить сборку, в другой читать логи. Вкладки объединяют панели по задачам.
+- **Quake.** Действие `ToggleQuake` показывает и скрывает выпадающее окно с собственной оболочкой.
+- **Интеграция с оболочкой.** Переход между приглашениями командной строки (`ScrollToPrevPrompt` и `ScrollToNextPrompt`), уведомления о завершении долгих команд и копирование их вывода.
+- **Работа с текстом.** Поиск, vi-режим, палитра команд, лигатуры и настройка OpenType.
+- **Графика.** Изображения в форматах Sixel, iTerm2 и Kitty Graphics Protocol, фоновое изображение, прозрачность и размытие.
+
+## 🆕 Что изменилось в 0.6.0
+
+| Возможность | Что изменилось на практике |
+| :--- | :--- |
+| Копирование вывода | `CopyLastCommandOutput` забирает вывод текущей или последней команды без приглашения и самой команды. Нужны метки OSC 133 |
+| История прокрутки | После секунды простоя Rio сжимает строки за пределами видимой области. Лимит `scrollback-history-limit` по-прежнему измеряется в строках |
+| Вставка текста | Rio запрашивает подтверждение перед вставкой многострочного текста в обычном режиме. Для режима bracketed paste есть отдельная настройка |
+| Рабочий каталог | `working-dir` понимает `"home"`, `"~"`, пути вида `"~/src"` и `"inherit"`. Если каталог недоступен, Rio выдаст предупреждение и запустит оболочку в текущем каталоге |
+| Вложенные панели | Исправлено перемещение разделителей с клавиатуры. При уменьшении окна панели сохраняют пропорции |
+| Шрифты и курсор | Исправлено отображение вариативных шрифтов в Linux и Windows. Лигатура снова соединяется, когда курсор уходит с неё |
+
+### Что уже есть в 0.5.32
+
+- **0.5.28** — автоматическая интеграция с оболочкой и индикатор звонка во вкладке.
+- **0.5.29–0.5.31** — анимация индикатора прогресса, поддержка запуска через `xdg-terminal-exec` и улучшения работы с гиперссылками OSC 8.
+- **0.5.32** — уведомления о завершении команды через `[notify-on-command-finish]`. В Windows установщик MSI и переносимый ZIP включают современную версию ConPTY.
+
+<details>
+<summary>Что изменилось после 0.4.4 в ранних выпусках</summary>
+
+| Версия | Изменение |
+| :--- | :--- |
+| 0.4.11 | Исправлен выбор шрифтов из коллекций `.ttc` и обработка сочетаний `Ctrl` с цифрами. Параметры `fonts.features` и привязки клавиш можно менять без перезапуска |
+| 0.4.12 | Появились Quake и поддержка OSC 133. Восстановлено отображение Sixel и iTerm2 в истории прокрутки |
+| 0.5.0 | Ядро терминала выделено в `rio-vt`, для встраивания появился `librio` с C ABI. Добавлены действия для вызова Quake и переходов по приглашениям |
+| 0.5.3 | Ускорен разбор текста. [rio-vt-benchmark](https://github.com/raphamorim/rio-vt-benchmark) измеряет работу ядра без отрисовки окна |
+| 0.5.5 | В Windows уменьшена задержка при вводе в консольных приложениях с синхронизированным выводом через ConPTY |
+
+</details>
+
+Подробности есть в [журнале изменений для тега v0.6.0](https://github.com/raphamorim/rio/blob/v0.6.0/CHANGELOG.md).
 
 ## 📦 Установка
 
-> [!danger] `apt install rio` установит НЕ ТОТ Rio
-> В Debian и Ubuntu пакет с именем `rio` — это **`rio` версии 1.07**, *«Command line Diamond Rio MP3 player controller»*, утилита для MP3-плеера Diamond Rio конца 1990-х. Она лежит в `main`/`universe` во всех текущих выпусках (trixie `1.07-16`, Ubuntu questing/plucky `1.07-16`) и к терминалу отношения не имеет. Терминала Rio в репозиториях Debian/Ubuntu **нет вообще**.
+| Система | Как установить |
+| :--- | :--- |
+| Arch Linux | `sudo pacman -S rio` из официального репозитория Extra |
+| Gentoo | `emerge --ask x11-terms/rio` после подключения GURU |
+| Debian / Ubuntu | Скачать `.deb` из [релиза](https://github.com/raphamorim/rio/releases/tag/v0.6.0) под свою архитектуру и графическую сессию |
+| Flatpak | `flatpak install flathub com.rioterm.Rio`, запуск через `flatpak run com.rioterm.Rio` |
+| macOS / Windows | В [релизах](https://github.com/raphamorim/rio/releases) доступны DMG для macOS, MSI и переносимый ZIP для Windows |
 
-```bash
-# Arch — в ОФИЦИАЛЬНОМ репозитории extra (не AUR!)
-sudo pacman -S rio                    # extra/rio 0.5.27-1
+### Debian и Ubuntu
 
-# Gentoo — оверлей GURU
-eselect repository enable guru && emaint sync -r guru
-emerge --ask x11-terms/rio            # rio-0.5.27, KEYWORDS="~amd64"
+> [!warning] У пакета `rio` другое назначение
+> В [Debian 13](https://packages.debian.org/trixie/sound/rio) и [Ubuntu Questing](https://packages.ubuntu.com/source/questing/sound/rio) пакет `rio` содержит утилиту управления MP3-плеером Diamond Rio. Пакет терминала в релизах называется **`rioterm`**, а команда запуска — **`rio`**.
 
-# Debian / Ubuntu — только .deb из релизов GitHub (пакет называется rioterm)
-# выбери сборку под свою сессию: _wayland или _x11
-wget https://github.com/raphamorim/rio/releases/download/v0.5.27/rioterm_0.5.27_amd64_wayland.deb
-sudo apt install ./rioterm_0.5.27_amd64_wayland.deb
+1. Узнай архитектуру через `dpkg --print-architecture` и тип текущей сессии через `echo "$XDG_SESSION_TYPE"`.
+2. Выбери сборку `amd64` или `arm64` с нужным суффиксом. Например, для X11 на amd64 подойдёт `rioterm_0.6.0_amd64_x11.deb`, для Wayland — `rioterm_0.6.0_amd64_wayland.deb`.
+3. В каталоге загрузки выполни `sha256sum rioterm_0.6.0_amd64_x11.deb` и сверь результат с записью для этого файла в `checksums.txt` из релиза.
+4. Установи выбранный файл через `sudo apt install ./rioterm_0.6.0_amd64_x11.deb`. Для другой сборки подставь её имя в обе команды.
 
-# Flatpak (любой дистрибутив с Flathub) — версия совпадает с апстримом
-flatpak install flathub com.rioterm.Rio
-```
+### Gentoo и GURU
 
-> [!warning] В релизах — раздельные сборки под Wayland и X11
-> Ассеты `v0.5.27` называются `rioterm_0.5.27_amd64_wayland.deb` / `..._amd64_x11.deb` (аналогично `.rpm` и `arm64`). Это **разные бинарники**, а не универсальный пакет: поставишь x11-сборку под Wayland — получишь работу через XWayland либо отказ старта. Имя пакета — **`rioterm`**, что заодно снимает конфликт с MP3-шным `rio`.
+Если оверлей ещё не подключён, выполни от root `eselect repository enable guru`, затем `emaint sync -r guru`. У [ебилда 0.5.32](https://github.com/gentoo/guru/blob/master/x11-terms/rio/rio-0.5.32.ebuild) ключевое слово `~amd64`. На стабильной amd64 при необходимости разреши `x11-terms/rio ~amd64` в `/etc/portage/package.accept_keywords/`. Оставь включённым хотя бы один USE-флаг из `X` и `wayland`. По умолчанию включены оба.
 
-### Gentoo: чего не будет в сборке из GURU
+### Роутеры и Entware
 
-Ебилд `rio-0.5.27.ebuild` собирает так:
+Rio требует графической сессии. Установи его на рабочую станцию и подключайся к роутеру по [SSH](../Network/SSH/SSH-%D0%91%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B5%20%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE.md).
 
-```bash
-RUST_MIN_VER="1.96.1"
-IUSE="+wayland +X"
-REQUIRED_USE="|| ( wayland X )"
-KEYWORDS="~amd64"                     # arm64 в GURU не keyworded
+## 🧩 Рендеринг и WebGPU
 
-src_configure() {
-    local myfeatures=( $(usev wayland) $(usev X x11) )
-    cargo_src_configure --verbose --no-default-features
-}
-```
+В ранних описаниях Rio часто встречается **WebGPU**. В 0.6.0 стандартный графический бэкенд зависит от платформы. На Linux используется нативный **Vulkan**, на macOS — **Metal**, на Windows — **wgpu**. Для обычного запуска можно пропустить `backend` в `[renderer]`.
 
-Фичи — только `wayland` и `x11`. **`wgpu` не включается**, а в исходнике поле `filters` объявлено как
+- **`strategy = "events"`** обновляет окно по событиям. Режим `"game"` перерисовывает его непрерывно и увеличивает нагрузку на GPU.
+- **`use-cpu = true`** включает экспериментальный программный рендерер tiny-skia. Он пригодится для диагностики проблем с GPU. Изображения, GPU-фильтры и скругления в нём недоступны.
+- **CRT-фильтры** через `renderer.filters` требуют сборки с поддержкой `wgpu`. Ебилд GURU 0.5.32 включает только выбранные оконные системы. В Linux-сборке 0.6.0 без `wgpu` явный выбор `backend = "Webgpu"` приведёт к переходу на CPU.
 
-```rust
-#[cfg(feature = "wgpu")]
-pub filters: Vec<Filter>,
-```
+Допустимые имена бэкендов перечислены в [renderer.rs](https://github.com/raphamorim/rio/blob/v0.6.0/rio-backend/src/config/renderer.rs). Значений `Automatic`, `GL` и `Dx12` в этом списке нет. См. также [параметры сборки](https://github.com/raphamorim/rio/blob/v0.6.0/frontends/rioterm/Cargo.toml) и [выбор рендерера при запуске](https://github.com/raphamorim/rio/blob/v0.6.0/frontends/rioterm/src/screen/mod.rs#L193-L223).
 
-Значит в стандартной GURU-сборке **CRT/RetroArch-фильтры недоступны**, и `backend = "Webgpu"` тоже не даст wgpu-путь — остаётся нативный Vulkan (которого для обычной работы хватает с запасом). Нужны фильтры — собирай сам с `--features wgpu`. Крейты ебилд тянет отдельным архивом из `gentoo-crate-dist`, из сборочных зависимостей — `app-text/scdoc` (для man-страниц) и `dev-build/cmake`.
+## ⚙️ Конфиг (`config.toml`)
 
-> [!danger] Не для роутера/Entware
-> Rio — графическое приложение (Wayland/X11/Metal/DX), требует GPU и дисплея. На ASUS RT-AX56U (Entware, без графики) **неприменимо** — терминал ставится на десктоп, а к роутеру подключаешься по [SSH](../Network/SSH/SSH-%D0%91%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B5%20%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE.md) уже из него.
+Команда `rio --write-config` создаёт заготовку со ссылкой на документацию и сохраняет существующий файл, если он уже есть. Открыть конфиг из Rio в Linux можно через `Ctrl+Shift+,`.
 
-## ⚙️ Конфиг (`~/.config/rio/config.toml`)
+| Платформа | Путь по умолчанию |
+| :--- | :--- |
+| Linux | `$XDG_CONFIG_HOME/rio/config.toml`, обычно `~/.config/rio/config.toml` |
+| macOS | `~/.config/rio/config.toml` |
+| Windows | `%LOCALAPPDATA%\rio\config.toml` |
 
-Формат — **TOML**. Linux/macOS — `~/.config/rio/config.toml` (или `$XDG_CONFIG_HOME/rio/`), Windows — `%USERPROFILE%\AppData\Local\rio\config.toml`. Путь переопределяется `RIO_CONFIG_HOME`. Изменения подхватываются **на лету**.
+Переменная `RIO_CONFIG_HOME` задаёт каталог, в котором Rio ищет `config.toml`. Большинство изменений, включая привязки клавиш, подхватывается на лету. После смены графического бэкенда перезапусти Rio.
 
-Секции верхнего уровня в 0.5.x: `adaptive-theme`, `colors`, `cursor`, `bell`, `developer`, `editor`, `effects`, `env-vars`, `fonts`, `hints`, `keyboard`, `navigation`, `option-as-alt`, `padding`, `panel`, `platform`, `renderer`, `scroll`, `shell`, `theme`, `title`, `window`, `working-dir`.
+### Базовые настройки для 0.5.32 и 0.6.0
+
+В примере окно размером 960 × 600, вкладки, сплиты и уведомления о долгих командах. Для запуска достаточно штатного шрифта. Если у тебя уже есть конфиг, перенеси нужные параметры в существующие секции. Повторное объявление одной секции вызовет ошибку TOML.
+
+<details open>
+<summary>config.toml для обеих версий</summary>
 
 ```toml
-# ── Общее ──────────────────────────────────────────────
+# Общие параметры идут перед первой секцией.
 confirm-before-quit = true
 copy-on-select = false
-line-height = 1.0                # умолчание
-padding = [10]
-scrollback-history-limit = 10000 # умолчание
-theme = "dracula"                # умолчание — "" (без темы); темы в ~/.config/rio/themes/
+shell-integration = true
+line-height = 1.0
+margin = [10]
+scrollback-history-limit = 10000
 
-# ── Окно ───────────────────────────────────────────────
 [window]
-width = 800                      # умолчания: 800 × 490
-height = 490
-mode = "Windowed"                # Windowed | Maximized | Fullscreen
-opacity = 1.0                    # умолчание 1.0
-blur = true                      # bool ИЛИ "MacosGlassRegular" / "MacosGlassClear"
-decorations = "Enabled"          # Enabled | Disabled | Transparent | Buttonless
-quake-width-percentage = 100     # размеры выпадающего терминала
-quake-height-percentage = 40
+width = 960
+height = 600
+mode = "Windowed"
+opacity = 1.0
+decorations = "Enabled"
+quake-width-percentage = 1.0
+quake-height-percentage = 0.4
 
-# ── Рендер ─────────────────────────────────────────────
 [renderer]
-backend = "Vulkan"               # Vulkan | Webgpu | Metal (macOS). Умолчание на Linux — Vulkan
-strategy = "events"              # events (умолчание, экономно) | game (макс. плавность)
-disable-occluded-render = true
-disable-unfocused-render = false
-use-cpu = false                  # экспериментальный CPU-рендерер (tiny-skia)
+strategy = "events"
+use-cpu = false
 
-# ── Шрифты ─────────────────────────────────────────────
 [fonts]
-size = 14                        # умолчание
-family = "JetBrains Mono"
-features = ["-calt", "-liga"]    # минус выключает фичу: так гасятся лигатуры
-hinting = true
+size = 14
+# family = "JetBrains Mono"   # если шрифт установлен
+# features = ["-calt", "-liga"]
 
-[fonts.bold]
-family = "JetBrains Mono"
-weight = 600                     # вернули в 0.4.11; пинит ось wght у вариативных шрифтов
-
-# ── Прокрутка ──────────────────────────────────────────
 [scroll]
 multiplier = 3.0
 
-# ── Цвета (если не используешь theme) ──────────────────
 [colors]
-background = '#1e1e2e'
-foreground = '#cdd6f4'
-cursor = '#f5e0dc'
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+cursor = "#f5e0dc"
 
-# ── Курсор ─────────────────────────────────────────────
 [cursor]
-shape = "block"                  # block | underline | beam
-blinking = false                 # умолчание
+shape = "block"
+blinking = false
 
-# ── Навигация: вкладки/сплиты ──────────────────────────
 [navigation]
-mode = "Tab"                     # Tab | NativeTab (только macOS) | Plain
+mode = "Tab"
 use-split = true
 hide-if-single = true
 unfocused-split-opacity = 0.7
 
-# ── Оболочка ───────────────────────────────────────────
-[shell]
-program = "/bin/bash"
-args = ["--login"]               # умолчание на Unix
+[notify-on-command-finish]
+when = "unfocused"
+after = 10000
+bell = false
+notify = true
+
+[bindings]
+keys = [
+  { key = "Left", with = "control | shift", action = "SelectPrevSplit" },
+  { key = "Right", with = "control | shift", action = "SelectNextSplit" },
+  { key = "F12", with = "control | shift", action = "ToggleQuake" },
+  # Только для 0.6.0 и новее, убери знак комментария при необходимости.
+  # { key = "y", with = "control | shift", action = "CopyLastCommandOutput" },
+]
 ```
 
-> [!tip] Бэкенд рендера
-> Оставляй `backend` незаданным — на Linux это уже `Vulkan`. Если видишь артефакты, пробуй `"Webgpu"`: он перебирает доступные API через wgpu — **но только если сборка собрана с фичей `wgpu`** (GURU-сборка — нет). На совсем старом железе без Vulkan остаётся экспериментальный `use-cpu = true`. `strategy = "game"` даёт максимально плавную прокрутку ценой нагрузки на GPU.
+</details>
 
-## ⌨️ Горячие клавиши по умолчанию (Linux, v0.5.27)
+- **Отступы.** `margin = [10]` задаёт одинаковые внешние отступы со всех сторон. Для отступов внутри панелей есть `padding` в секции `[panel]`.
+- **Quake.** Размеры задаются в долях экрана. При ширине `1.0` и высоте `0.4` окно занимает всю ширину и 40 % высоты. Значение `40` ограничивается единицей и даёт полную высоту.
+- **Шрифты.** Если установлен JetBrains Mono, можно раскомментировать `family`. Строка `features = ["-calt", "-liga"]` отключает контекстные замены и стандартные лигатуры. В 0.6.0 параметр `cursor-shaping-break = false` в `[fonts]` сохраняет лигатуру и под курсором.
+- **Курсор.** Вместо `"block"` можно выбрать `"beam"` или `"underline"`. В 0.6.0 удали строку `blinking = false`, если хочешь разрешить приложениям управлять миганием.
 
-Сверено по `frontends/rioterm/src/bindings/mod.rs`, блок `#[cfg(not(any(target_os = "macos", target_os = "windows", test)))]`.
+### Дополнение для 0.6.0
+
+Вставь эти строки **перед первой секцией `[window]`**. В конце файла они попадут в `[bindings]` и не будут действовать как общие параметры.
+
+<details open>
+<summary>Рабочий каталог, сжатие истории и подтверждение вставки</summary>
+
+```toml
+working-dir = "inherit"
+scrollback-compression = true
+paste-protection = true
+paste-bracketed-safe = false
+```
+
+</details>
+
+`"inherit"` сохраняет текущий рабочий каталог при запуске оболочки. Чтобы всегда начинать с домашней директории, выбери `"home"`. Сжатие истории включено по умолчанию, его можно отключить через `scrollback-compression = false`.
+
+**Зачем менять `paste-bracketed-safe`.** Приложения с поддержкой bracketed paste получают вставленный текст между специальными маркерами. По умолчанию Rio разрешает обычную многострочную вставку в этом режиме без вопроса. В примере `paste-bracketed-safe = false` включает подтверждение и для таких вставок. Защита `paste-protection` остаётся включённой.
+
+## 🔔 Уведомления и копирование вывода
+
+Rio узнаёт текущий каталог по последовательности **OSC 7**, а границы команды — по **OSC 133**. Метка `C` отмечает начало выполнения, `D` — завершение и код возврата. Поэтому вкладка может показывать правильный каталог, даже если уведомления о командах не работают.
+
+- В **zsh** Rio автоматически подключает скрипт при `shell-integration = true`. **fish 4** отправляет метки самостоятельно.
+- В **Bash** понадобится отдельно настроить отправку OSC 133. По **SSH** метки должна передавать удалённая оболочка. Подробности есть в [коде интеграции с оболочками](https://github.com/raphamorim/rio/blob/v0.6.0/frontends/rioterm/src/shell_integration/mod.rs).
+
+### Как проверить на практике
+
+1. **Уведомления с 0.5.32.** В zsh или fish 4 запусти `sleep 12` и переключись на другую вкладку. В примере `after = 10000` задаёт порог в миллисекундах. Когда команда закончится, Rio отправит уведомление, если исходная панель всё ещё не в фокусе. По умолчанию уведомления выключены.
+2. **Копирование в 0.6.0.** В `[bindings]` раскомментируй строку с `CopyLastCommandOutput`. Выполни `echo rio-test` и нажми `Ctrl+Shift+Y`. Вставь результат в текстовый редактор. В буфере должен быть только `rio-test`. Действие работает на основном экране терминала. Для проверки выйди из полноэкранного редактора с альтернативным экраном.
+
+## ⌨️ Горячие клавиши в Linux
+
+### Стандартные сочетания
 
 | Сочетание | Действие |
 | :--- | :--- |
-| `Ctrl+Shift+C` / `V` | копировать / вставить (`Shift+Insert` — вставка выделения) |
-| `Ctrl+Shift+T` | новая вкладка |
-| `Ctrl+Tab` / `Ctrl+Shift+Tab` | следующая / предыдущая вкладка |
-| `Ctrl+Shift+W` | закрыть **сплит, а если его нет — вкладку** (`CloseCurrentSplitOrTab`) |
-| `Ctrl+Shift+N` | новое окно |
-| `Ctrl+Shift+R` | сплит вправо |
-| `Ctrl+Shift+D` | сплит вниз |
-| `Ctrl+Shift+[` / `]` | предыдущий / следующий **сплит** — и они же на вкладки, см. ниже |
-| `Ctrl+Shift+Alt+←↑↓→` | двигать разделитель сплита |
-| `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | шрифт +/−/сброс |
-| `Ctrl+Shift+F` / `B` | поиск вперёд / назад |
-| `Ctrl+Shift+P` | палитра команд |
-| `Ctrl+Shift+,` | открыть конфиг |
+| `Ctrl+Shift+C` / `Ctrl+Shift+V` | Копировать / вставить |
+| `Shift+Insert` | Вставить выделение |
+| `Ctrl+Shift+T` / `Ctrl+Shift+N` | Новая вкладка / новое окно |
+| `Ctrl+Tab` / `Ctrl+Shift+Tab` | Следующая / предыдущая вкладка |
+| `Ctrl+Shift+R` / `Ctrl+Shift+D` | Разделить панель вправо / вниз |
+| `Ctrl+Shift+Alt` + стрелка | Сдвинуть разделитель панелей |
+| `Ctrl+Shift+W` | Закрыть текущую панель или вкладку, если панель одна |
+| `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Увеличить, уменьшить или сбросить размер шрифта |
+| `Ctrl+Shift+F` / `Ctrl+Shift+B` | Поиск вперёд / назад |
+| `Ctrl+Shift+Space` | Переключить vi-режим |
+| `Ctrl+Shift+P` / `Ctrl+Shift+,` | Палитра команд / конфиг |
+| `Alt+Enter` | Полноэкранный режим |
 
-> [!caution] Двух вещей из старых шпаргалок на Linux нет
-> - **`Ctrl+Shift+1…9` для перехода к вкладке не существует.** Привязки `Action::SelectTab(0..7)` и `SelectLastTab` объявлены только в блоке `#[cfg(all(target_os = "macos", ...))]` и висят на `Cmd+1…9`. На Linux переключение — `Ctrl+Tab` или `Ctrl+Shift+[`/`]`.
-> - **`Ctrl+Shift+[` / `]` перегружены.** При `use-split = true` эти же сочетания навешиваются и на переключение сплитов, и на переключение вкладок. Если поведение кажется странным — переопредели их в `[bindings]` (с 0.4.11 они перезагружаются на лету, а неизвестное действие теперь отвергается с ошибкой, а не молча снимает привязку).
+В [стандартных привязках Linux](https://github.com/raphamorim/rio/blob/v0.6.0/frontends/rioterm/src/bindings/mod.rs#L1267-L1334) сочетания `Ctrl+Shift+[` и `Ctrl+Shift+]` встречаются и у вкладок, и у сплитов. В примере для панелей выделены отдельные клавиши. В macOS вкладки можно выбирать через `Cmd+1…9`. В Linux аналогичные сочетания с цифрами нужно назначать вручную.
 
-## ✅ Проверка утверждений
+### Сочетания из примера
 
-| Утверждение | Вердикт | Пояснение |
-| :--- | :--- | :--- |
-| «Rio рендерит через WebGPU» | ⚠️ Уже неточно | В 0.5.x на Linux по умолчанию **нативный Vulkan**; `wgpu` не входит в `default` фич и обязателен лишь для Windows/WASM |
-| «`backend` умеет `Automatic` / `GL` / `Dx12`» | ❌ Нет | В `enum Backend` ровно три варианта: `Metal`, `Vulkan`, `Webgpu` |
-| «Rio ставится из AUR: `yay -S rio`» | ❌ Устарело | Он в **официальном `extra`**: `pacman -S rio` (0.5.27-1). В AUR из подходящего только заброшенный `rio-git` 0.2.12 |
-| «В Debian/Ubuntu пакета нет» | ✅ Терминала нет | Но пакет `rio` там **есть** — это MP3-контроллер Diamond Rio 1.07. Ставить надо `.deb` с именем `rioterm` |
-| «CRT-фильтры работают везде» | ❌ Не в Gentoo | `filters` объявлено под `#[cfg(feature = "wgpu")]`, а ебилд GURU собирает без этой фичи |
-| «`Ctrl+Shift+1…9` — переход к вкладке» | ❌ Только macOS | На Linux таких привязок в исходнике нет |
-| «Свежая версия — 0.4.x» | ❌ Нет | 0.4.4 — от 12.05.2026; актуальна **0.5.27** от 30.08.2026, между ними 31 релиз |
-| «Обновление 0.4.4 → 0.5.x даёт прирост скорости» | ✅ Да | 0.5.3: парсинг обычного текста 865 → 2305 МиБ/с (~2,7×), CJK и эмодзи 243 → 723 МиБ/с |
-| «Проект стабильный и зрелый» | ⚠️ Спорно | 294 открытых issue, 31 релиз за 3,5 месяца, пять пропущенных (отозванных) номеров версий |
+| Сочетание | Действие |
+| :--- | :--- |
+| `Ctrl+Shift+←` / `Ctrl+Shift+→` | Предыдущая / следующая панель |
+| `Ctrl+Shift+F12` | Показать или скрыть окно Quake |
+| `Ctrl+Shift+Y` | Скопировать вывод команды после включения привязки в 0.6.0 |
 
-## ⚖️ Сравнение терминалов
+В X11 Rio может зарегистрировать глобальную клавишу Quake. В нативной сессии Wayland вызов из другого приложения зависит от настроек композитора.
 
-| | Rio | [Alacritty](Alacritty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20OpenGL%20%28%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%29.md) | [kitty](kitty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20kittens%20%D0%B8%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%BE%D0%B9%20%28OpenGL%29.md) | [Konsole](Konsole%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20KDE%20%28%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D0%B8%2C%20split-view%2C%20Qt%29.md) |
-| :--- | :--- | :--- | :--- | :--- |
-| Рендер | Vulkan / Metal нативно, wgpu опционально | OpenGL | OpenGL | Qt (CPU) |
-| Вкладки/сплиты | да | нет | да | да |
-| Quake-режим | да (с 0.4.12) | нет | нет | да (KDE) |
-| Картинки | Kitty/iTerm2/Sixel | нет | свой протокол + Sixel | нет |
-| Shell integration | OSC 133 (с 0.4.12) | нет | да | частично |
-| Настройка | TOML-конфиг | TOML-конфиг | конфиг | GUI/профили |
-| Скриптинг/расширения | `librio` (C ABI) | — | kittens + remote | D-Bus / KPart |
-| Windows | нативно | нативно | только WSL | нет |
-| Язык / лицензия | Rust / MIT | Rust / Apache-MIT | Python+C+Go / GPL-3 | C++/Qt / GPL-2 |
+## ⚖️ Когда выбирать Rio
 
-## 💡 Когда выбирать
+| Задача | Что выбрать |
+| :--- | :--- |
+| Вкладки, сплиты, выпадающее окно и настройка через TOML | **Rio** |
+| Минималистичный терминал в паре с внешним мультиплексором | [Alacritty](Alacritty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20OpenGL%20%28%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%29.md) |
+| Автоматизация через kittens и удалённое управление окнами | [kitty](kitty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20kittens%20%D0%B8%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%BE%D0%B9%20%28OpenGL%29.md) |
+| Профили через графический интерфейс и интеграция с KDE | [Konsole](Konsole%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20KDE%20%28%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D0%B8%2C%20split-view%2C%20Qt%29.md) |
+| Свободное размещение терминалов на общем холсте | [Horizon](Horizon%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%C2%AB%D0%B1%D0%B5%D1%81%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B9%20%D1%85%D0%BE%D0%BB%D1%81%D1%82%C2%BB%20%D0%BD%D0%B0%20GPU%20%28Rust%29.md) |
 
-- Нужен **GPU-терминал со вкладками, сплитами, quake-режимом и картинками** из коробки, без tmux.
-- Готов жить с быстрым темпом релизов и обновляться — взамен получаешь заметный прирост скорости 0.5.x.
-- Нужен **предельный минимализм и стабильность** — [Alacritty](Alacritty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20OpenGL%20%28%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%29.md); нужен зрелый скриптинг — [kitty](kitty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20kittens%20%D0%B8%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%BE%D0%B9%20%28OpenGL%29.md).
-- Сессии, переживающие обрыв SSH, ни один из них не даёт — для этого на сервере подойдут [tmux](tmux%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8%29.md) или [GNU Screen](screen%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20GNU%20Screen%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%B8%29.md).
+Чтобы вернуться к работе после обрыва SSH, запускай [tmux](tmux%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8%29.md) или [GNU Screen](screen%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20GNU%20Screen%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%B8%29.md) **на сервере**. Мультиплексор сохранит сессию, даже если закрыть окно Rio.
 
 ## 🔗 Ссылки
 
-- Сайт/доки: [rioterm.com](https://rioterm.com) · [docs/config](https://rioterm.com/docs/config) · [changelog](https://rioterm.com/changelog) · репозиторий: [github.com/raphamorim/rio](https://github.com/raphamorim/rio)
-- Пакеты: [Arch extra/rio](https://archlinux.org/packages/extra/x86_64/rio/) · [GURU x11-terms/rio](https://github.com/gentoo/guru/tree/master/x11-terms/rio) · [Flathub com.rioterm.Rio](https://flathub.org/apps/com.rioterm.Rio)
-- Обзор: [itshaman.ru](https://itshaman.ru/news/software/rio-bystryi-terminal-s-podderzhkoi-webgpu-dlya-linux)
-- Связанные: [Alacritty — GPU-терминал](Alacritty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20OpenGL%20%28%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%29.md) · [kitty — kittens и графика](kitty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20kittens%20%D0%B8%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%BE%D0%B9%20%28OpenGL%29.md) · [Konsole — терминал KDE](Konsole%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20KDE%20%28%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D0%B8%2C%20split-view%2C%20Qt%29.md) · [tmux — мультиплексор](tmux%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8%29.md) · [SSH — базовое руководство](../Network/SSH/SSH-%D0%91%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B5%20%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE.md)
+- [Сайт Rio](https://rioterm.com) · [Настройки](https://rioterm.com/docs/config) · [Журнал изменений](https://rioterm.com/changelog)
+- [Репозиторий](https://github.com/raphamorim/rio) · [Релиз 0.6.0](https://github.com/raphamorim/rio/releases/tag/v0.6.0) · [Релиз 0.5.32](https://github.com/raphamorim/rio/releases/tag/v0.5.32)
+- [Обзор ранней версии на ITshaman](https://itshaman.ru/news/software/rio-bystryi-terminal-s-podderzhkoi-webgpu-dlya-linux)
 
-#Terminal #Rio #WebGPU #Rust #Linux
+#Terminal #Rio #WebGPU #Vulkan #Rust #Linux
