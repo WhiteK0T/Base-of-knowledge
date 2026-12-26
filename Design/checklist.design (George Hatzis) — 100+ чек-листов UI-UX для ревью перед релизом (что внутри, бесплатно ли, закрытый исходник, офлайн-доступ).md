@@ -123,6 +123,7 @@ checklist.design закрыт и живёт только в вебе. Если �
 
 ## Ссылки
 
+- [Unslop Anything — проверка интерфейса по исходникам и аудит экранов с ИИ-агентом](../AI/Skills/Unslop%20Anything%20%E2%80%94%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%D0%BE%D0%B2%20%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D0%BA%20%D1%81%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%BC.md)
 - [awesome-design-md — примеры описания цветов, типографики и состояний компонентов для ИИ-агентов](awesome-design-md%20%28VoltAgent%29%20%E2%80%94%20%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D1%8F%20DESIGN.md%20%D0%B4%D0%BB%D1%8F%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%28%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20%D0%B1%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%29.md)
 - Сайт: <https://www.checklist.design/>
 - Раздел компонентов: <https://www.checklist.design/category-components>
