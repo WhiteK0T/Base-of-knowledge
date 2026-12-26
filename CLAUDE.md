@@ -1,12 +1,16 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+These project rules apply to Claude Code and Codex. If available, read the local `memory/MEMORY.md` index and the entries relevant to the task. Keep personal configuration and machine-specific observations local.
+
+Before diagnosing a system, establish which machine the user means and check where commands actually run, with what permissions. Treat saved environment details as dated observations. A result from one session, sandbox or host only describes that environment.
 
 ## What this repository is
 
 This is an **Obsidian knowledge-base vault**, not a software project. It is a personal "second brain" of Markdown notes, written primarily in **Russian**. There is no build, lint, or test step — changes are made by editing/creating `.md` files. Obsidian reads the vault directly; the `.obsidian/` directory holds app config and plugins.
 
 When asked to "add a note" or "document X", create or edit a Markdown file following the conventions below. Match the existing language of the surrounding notes (Russian for content; code/commands stay as-is).
+
+For targeted additions, preserve the original wording and structure wherever possible. Before finishing a new note, check its facts, sources, formatting and links. Add links from relevant existing notes when they help readers navigate between topics.
 
 **Talk to the owner in Russian** — summaries, questions and reports in chat; code, commands, paths and file names stay as they are.
 
@@ -33,7 +37,11 @@ Top-level folders group notes by domain, e.g. `AI/`, `VCS/`, `Network/`, `Linux/
 | Vulnerabilities in device firmware and hardware platforms (router Wi-Fi drivers, embedded stacks, chip-level bugs) | `Security/Vulns/Hardware/` | notes about a specific router model — its hardware, firmware options, flashing — stay in `Hardware/Routers/`; README line «CVE / прошивки устройств» |
 | Temporary files that must sit inside the project | `temp/` | ignored by git as a whole (`/temp/`); not present after a fresh clone — `mkdir temp` |
 
-When a note moves one level deeper or elsewhere, fix the relative links inside it and every link pointing to it (README, sibling notes, Education notes).
+When the owner requests a dedicated folder for a new agent, prepare a guide and a command cheat sheet with an embedded 2560×1440 poster. Reuse the poster generator under `Tools/`, put its output in `Cache/<Agent>/`, check the rendered image for clipping and add a catalogue line for the agent.
+
+For device vulnerability notes, separate models confirmed by the researcher or vendor from models that merely share a hardware platform. Cite the evidence for each group and state the limits of any inference about stock firmware.
+
+Before and after moving or renaming notes, check all local Markdown links across the vault. Compare unresolved targets and fix regressions. Resolve each outgoing link from the old location, then recalculate its path from the new one. Update every incoming link, including the README, sibling notes and Education notes. Ignore code examples such as the SCP link below.
 
 **`Linux/Commands/` naming rule:** every note's filename is **exactly the system command name**, in its real case, plus `.md` — `rm.md`, `mv.md`, `lsof.md`, `curl.md`, `scp.md`. No descriptions, dashes or parentheses in the filename (this keeps quick-search by command instant). The descriptive title goes into the note's `# H1` and into the note's bullet in `README.md`. When adding a note there or renaming one, update every link to it by hand (percent-encode if needed).
 
@@ -82,6 +90,7 @@ For notes summarizing a video or talk:
 - First paragraph: the video title linked to the video, the channel name linked to the channel; if the owner gives a local copy, add `([локальная копия](file:///…))` after the date/duration.
 - «🔗 Ссылки» section: `- Видео: <url>`, `- Канал «…»: <url>`, and, only if a local copy exists, `- Локальная копия видео: [<plain path>](file://<percent-encoded path>)` (encode with `urllib.parse.quote(path, safe='/')`).
 - Ask for the video/channel URLs if unknown rather than guessing.
+- Use a supplied local video path as given. Check whether it exists only if the owner asks.
 
 ### Code examples
 
@@ -96,21 +105,22 @@ When a note contains code examples, write them in **Java first (primary, most po
 - **`Network/Tunnels/**` is git-crypt encrypted** (`.gitattributes`). Notes there reach GitHub as ciphertext and don't render, so **never add README bullets** for them. Before pushing, check that the file really is encrypted: `git-crypt status <file>` → `encrypted`, and the staged blob starts with `\0GITCRYPT\0` (`git cat-file -p :<path> | head -c 16 | od -c`). git-crypt does not hide file names or commit messages.
 - **Notes about the owner's real infrastructure** (hosts, IPs, open ports and services, remote-access setup, keys, configs) **never go to GitHub.** Leave the note where it is, add **one exact-path line** (with a leading `/`) to `.gitignore`, verify with `git check-ignore -v <file>`. Don't use git-crypt for these. Never copy real IPs/hostnames/keys into public notes — use placeholders such as `<IP-VPS>`; a sanitized general note can be written separately.
 - While such a private file sits in the tree, stage **explicit files**, not `git add -A`, and check `git status` before committing.
+- Use placeholders for the owner's real IP addresses, hostnames and keys in agent memory as well. Keep personal memory files out of Git.
 
 ## Target systems (platform coverage)
 
-The vault owner runs (and asks notes to support) **four systems on a permanent basis**. Whenever a note involves installation, packages, services, or other OS-specific setup, **cover all relevant platforms below** with their native tooling — don't write a note that only works on one distro:
+For installation, packages, services and other OS-specific setup, **cover all relevant platforms below** using their native tools.
 
 | Система | Менеджер пакетов / приём | Службы | Примечания |
 | :--- | :--- | :--- | :--- |
-| **Gentoo** (основная) | Portage: `emerge`, USE-флаги в `/etc/portage/package.use/`, маски | **OpenRC** (`rc-update`, `rc-service`; `/etc/conf.d/*`) | главный «рабочий» дистрибутив владельца |
+| **Gentoo** | Portage: `emerge`, USE-флаги в `/etc/portage/package.use/`, маски | **OpenRC** (`rc-update`, `rc-service`; `/etc/conf.d/*`) | учитывать USE-флаги и маски пакетов |
 | **Debian / Ubuntu** | `apt` / `dpkg`, официальные PPA | systemd | папка заметок `Linux/Debian-Ubuntu/` |
-| **Arch** | `pacman`, AUR (`yay`/`paru`) | systemd | владелец **собирается пробовать в ближайшее время** (с июня 2026) — давай рабочие инструкции |
-| **Entware** | `opkg` на роутерах/embedded | init-скрипты Entware / `/opt/etc/init.d/` | ARM (`armv7`/`aarch64`), **урезанный репозиторий**: тяжёлых десктоп-пакетов (Qt и т.п.) часто нет → предлагай лёгкие аналоги. Конкретное железо владельца: **ASUS RT-AX56U** (BCM6755 armv7, 512 МБ RAM, 256 МБ flash) с уже настроенными Entware + USB-диском — установку Entware и USB заново не объяснять |
+| **Arch** | `pacman`, AUR (`yay`/`paru`) | systemd | различать пакеты официальных репозиториев и AUR |
+| **Entware** | `opkg` на роутерах/embedded | init-скрипты Entware / `/opt/etc/init.d/` | ARM (`armv7`/`aarch64`), **урезанный репозиторий**: тяжёлых десктоп-пакетов (Qt и т.п.) часто нет → предлагай лёгкие аналоги. Если Entware и USB уже настроены, пропустить их установку |
 
 Guidance: if a platform is genuinely irrelevant to a note, it may be omitted, but prefer covering those that apply. For Entware always sanity-check that the package actually exists for the router's ARM arch before recommending it (the repo is much smaller than a desktop distro's).
 
-**Checking Entware packages.** The router's main feed is `https://bin.entware.net/armv7sf-k3.2/` (some packages, e.g. `nginx` and `amneziawg-*`, come from an extra feed in `/opt/etc/opkg.conf`). Entware renames packages with suffixes, so an exact-name grep gives **false "not available" claims**:
+**Checking Entware packages.** Check the target architecture and configured feeds, including extra feeds in `/opt/etc/opkg.conf`. Entware renames packages with suffixes, so an exact-name grep gives **false "not available" claims**:
 
 | Searched | Real name |
 | :--- | :--- |
@@ -124,11 +134,14 @@ Guidance: if a platform is genuinely irrelevant to a note, it may be omitted, bu
 ## Git workflow
 
 - The repo's git identity is set in the **local** repo config; never run `git config --global`.
-- Commit messages carry **no `Co-Authored-By` trailer.**
+- Write concise Russian commit subjects in the form `Раздел/Подраздел: тема, связанные изменения`. Use the relevant domain or subdomain, e.g. `Design: awesome-design-md, перекрёстные ссылки и раздел Design в README` or `AI/ProxyLLM: LiteLLM — виртуальные ключи и бюджеты`. Mention only actual changes. Omit «добавить заметку», the final period and any `Co-Authored-By` trailer.
 - **One commit per note** when several notes are requested.
-- After committing a note, **always `git pull --rebase` and `git push`** without asking. Don't push only when the owner says so («не коммить», «не пушь» — then commit only after an explicit command), when the request was a question rather than a note, or when the note is private (see above).
+- When a requested public note or an edit to one is ready and checked, **commit it automatically, then run `git pull --rebase` and `git push`** without asking. Include its related catalogue and cross-link changes. Keep unrelated work out of the commit.
+- «Не коммить» or «сначала посмотрю» means leave the changes for review until explicitly told to commit. «Не пушь» means commit locally and stop before pull/push. Ask before committing weak or duplicate material. Keep private infrastructure notes local and verify encryption for `Network/Tunnels/**` as described above. This automation only covers note work. Questions, diagnostics and changes to project settings do not trigger it.
 - `git pull --rebase` is needed because CI often adds a commit: the **note-count badge in `README.md` is generated by a GitHub Action** (`chore: update note count badge [skip ci]`). Never edit that badge line by hand and never include it in a commit.
-- Pushing works only through the owner's forwarded SSH agent. If the agent is absent or the push is refused, commit locally, don't retry, and tell the owner to reconnect and push.
+- Use only the owner's forwarded SSH agent for this repository. Before pull/push, check the current session's effective SSH agent and availability of the repository key. Never assume a fixed socket path or copy private keys to a server. If the agent or key is unavailable, or the push is refused, keep the commit local, stop and tell the owner what happened.
+- After a successful push, compare the local commit with the live remote branch tip. If CI has already advanced the branch, check whether the pushed commit is in its history and report the difference.
+- On «статус», report the branch, working tree and index changes, latest commit (short hash and subject) and synchronization with the upstream branch. If only a cached remote reference is available, say so.
 - When adding a note, add its bullet to the matching category of the `README.md` catalogue (except encrypted `Network/Tunnels/**` notes).
 
 ## Plugins in use

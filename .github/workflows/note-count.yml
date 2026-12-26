@@ -29,6 +29,7 @@ jobs:
             -not -path './Cache/*' \
             -not -path './.github/*' \
             -not -name 'README.md' \
+            -not -name 'AGENTS.md' \
             -not -name 'CLAUDE.md' \
             -not -name 'Obsidian Base Settings.md' \
             | wc -l | tr -d ' ')
