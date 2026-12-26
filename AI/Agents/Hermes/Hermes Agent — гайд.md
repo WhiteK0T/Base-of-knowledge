@@ -24,6 +24,8 @@ tags:
 > Сверено 12.12.2026 с документацией внутри репозитория [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) — коммит `5654c0e`, сразу после релиза **1.0.2**, — и с исходниками. Hermes выпускает версии почти каждый день: если команды нет, обновитесь (`hermes update`) и посмотрите `/help`.
 
 > [!info] Связанные заметки
+> [Сравнение обвязок Pi, OpenCode, Hermes и OpenClaw](../%D0%92%D0%B8%D0%B7%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20%D0%BF%D0%BE%20%D0%BE%D0%B1%D0%B2%D1%8F%D0%B7%D0%BA%D0%B0%D0%BC%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%E2%80%94%20Pi%2C%20OpenCode%2C%20Hermes%20%D0%B8%20OpenClaw.md)
+>
 > Быстрый справочник с постером — [Hermes Agent — шпаргалка команд](Hermes%20Agent%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md). Установка, модели, Telegram-бот, служба шлюза и безопасность — в [обзоре Hermes Agent](Hermes%20Agent%20%28Nous%20Research%29%20%E2%80%94%20%D1%81%D0%B0%D0%BC%D0%BE%D0%BE%D0%B1%D1%83%D1%87%D0%B0%D1%8E%D1%89%D0%B8%D0%B9%D1%81%D1%8F%20%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%2024-7%20%28%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%BD%D0%B0%20Gentoo-OpenRC%2C%20Debian%2C%20Arch%2C%20Docker%3B%20Telegram%2C%20cron%2C%20%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20%D1%81%D0%BA%D0%B8%D0%BB%D0%BB%D0%BE%D0%B2%2C%20%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C%29.md).
 
 ## 🚀 Базовый цикл работы
