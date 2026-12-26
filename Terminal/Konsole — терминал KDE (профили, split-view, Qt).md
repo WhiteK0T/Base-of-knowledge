@@ -125,7 +125,7 @@ DefaultProfile=Coding.profile
 | Настройка | TOML-конфиг | TOML-конфиг | конфиг | **GUI/профили** |
 | Скриптинг/расширения | — | — | kittens + remote | **D-Bus / KPart** |
 | Windows | нативно | нативно | только WSL | нет |
-| Язык / лицензия | Rust / MIT | Rust / Apache-MIT | Python+C+Go / GPL-3 | C++/Qt / GPL-2 |
+| Язык / лицензия | Rust / MIT | Rust / Apache-2.0 | Python+C+Go / GPL-3 | C++/Qt / GPL-2 |
 | Вес | средний | лёгкий | средний | **тяжелее** (KDE/Qt) |
 
 ## 💡 Когда выбирать

@@ -1,5 +1,6 @@
 ---
 создал заметку: 2026-06-16T14:10:00
+обновлено: 2026-12-27
 author: WhiteK0T
 tags:
   - Terminal
@@ -11,135 +12,230 @@ tags:
   - https://habr.com/ru/articles/746730/
   - https://github.com/alacritty/alacritty
   - https://alacritty.org
+  - https://github.com/alacritty/alacritty/releases/tag/v0.17.0
+  - https://alacritty.org/config-alacritty.html
+  - https://alacritty.org/config-alacritty-bindings.html
 ---
 
 # ⚡ Alacritty — GPU-терминал на OpenGL (минимализм)
 
-**Alacritty** ([github.com/alacritty/alacritty](https://github.com/alacritty/alacritty)) — быстрый кроссплатформенный эмулятор терминала на **Rust** с **GPU-ускорением через OpenGL** (минимум — OpenGL ES 2.0). Философия — **«делать одно дело хорошо»**: это просто очень быстрый терминал с разумными дефолтами и гибким текстовым конфигом, без вкладок, сплитов и GUI-настроек. Двойная лицензия **Apache 2.0 / MIT**.
+**[Alacritty](https://alacritty.org)** — кроссплатформенный эмулятор терминала на Rust с отрисовкой через OpenGL. Работает в Linux, BSD, macOS и Windows. Для графики достаточно OpenGL ES 2.0, в Windows нужен ConPTY (Windows 10 версии 1809 или новее). Само [приложение](https://github.com/alacritty/alacritty/blob/v0.17.0/alacritty/Cargo.toml) распространяется под Apache 2.0.
 
-> [!info] Намеренный минимализм
-> Вкладок и разделения окна **нет by design** — авторы считают, что это задача оконного менеджера или мультиплексора. Связка-классика: **Alacritty + [tmux](tmux%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8%29.md)** (или WM) даёт вкладки/сплиты, оставляя сам терминал тонким и быстрым. Нет и графического редактора настроек — только конфиг-файл.
+В Linux Alacritty открывает отдельные окна. Для вкладок и разделения окна на панели удобно использовать [tmux](tmux%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8%29.md) или оконный менеджер. В macOS доступны системные вкладки (`Cmd+T`). Встроенного графического редактора настроек нет.
 
-## ✨ Что важно знать
+> [!tip] С чего начать
+> Выполни `alacritty --version`. Для **0.11–0.12** нужен пример YAML, для **0.14 и новее** подойдёт основной пример TOML. Если установлена **0.13**, обрати внимание на расположение параметров `import` и `shell` в разделе о миграции.
 
-- **GPU-рендеринг** (OpenGL) → высокая пропускная способность и плавность даже на потоке вывода.
-- **Платформы:** Linux, BSD, macOS, Windows (на Windows нужен ConPTY — Win10 1809+).
-- **Скроллбэк**, поиск, vi-режим, подсказки-хинты (hints) для URL/путей.
-- **Горячая перезагрузка** конфига (`live_config_reload`).
-- **Нет**: вкладок, сплитов, картинок (Sixel/Kitty), GUI-настроек — это сознательный выбор.
+## ✨ Возможности и последние изменения
+
+Alacritty хранит историю прокрутки, ищет текст по регулярному выражению и позволяет выделять его с клавиатуры в vi-режиме. Подсказки (hints) помогают открывать ссылки без мыши. Большинство настроек можно менять при работающем терминале. Вывод изображений через Sixel и Kitty Graphics Protocol в 0.17.0 не поддерживается.
+
+На 27.12.2026 последний стабильный релиз — **[0.17.0 от 6 апреля 2026 года](https://github.com/alacritty/alacritty/releases/tag/v0.17.0)**.
+
+| Версия | Что полезно в работе |
+| :--- | :--- |
+| 0.17.0 | Действия на `WheelUp` и `WheelDown`, TOML 1.1, изменение размеров окна с шагом в одну ячейку (`window.resize_increments`) в Wayland. Добавлена справочная страница `man 7 alacritty-escapes` |
+| 0.16.0–0.16.1 | Чтение действующих настроек через `alacritty msg get-config`, системный конфиг `/etc/alacritty/alacritty.toml`, Unicode 17, копирование до конца строки через `Y` в vi-режиме. В 0.16.1 исправлено падение на части GPU |
+| 0.15.0–0.15.1 | Режим поверх других окон через `level = "AlwaysOnTop"` в `[window]`, исправления миграции конфигов с импортами и обработки клавиш в X11 |
+| 0.14.0 | Относительные пути в `import`, секции `[general]` и `[terminal]`, запуск без начального окна через `alacritty --daemon` |
+| 0.13.0 | Основным форматом стал TOML, появилась команда `alacritty migrate` |
+
+Полный список изменений есть в [CHANGELOG](https://github.com/alacritty/alacritty/blob/v0.17.0/CHANGELOG.md).
 
 ## 📦 Установка
 
-Alacritty есть в штатных репозиториях основных дистрибутивов:
+| Система | Команда | Версия в репозитории на 27.12.2026 |
+| :--- | :--- | :--- |
+| [Gentoo](https://packages.gentoo.org/packages/gui-terms/alacritty) | `emerge --ask gui-terms/alacritty` | На amd64 стабильная 0.16.1, в `~amd64` доступна 0.17.0 |
+| [Arch Linux](https://archlinux.org/packages/extra/x86_64/alacritty/) | `sudo pacman -S alacritty` | 0.17.0-1 в Extra |
+| [Debian 13 Trixie](https://packages.debian.org/trixie/alacritty) | `sudo apt install alacritty` | 0.15.1-3 |
+| [Debian 12 Bookworm](https://packages.debian.org/bookworm/alacritty) | `sudo apt install alacritty` | 0.11.0-4, конфиг YAML |
+| [Ubuntu 26.04 LTS](https://packages.ubuntu.com/en/resolute/x11/) | `sudo apt install alacritty` | 0.16.1-2ubuntu1 в Universe |
+| [Ubuntu 24.04 LTS](https://packages.ubuntu.com/noble/alacritty) | `sudo apt install alacritty` | 0.12.2-2 в Universe, конфиг YAML |
 
-```bash
-# Gentoo
-emerge --ask x11-terms/alacritty
+В **Gentoo** нужен хотя бы один USE-флаг из `X` и `wayland`. Посмотреть выбранную версию и флаги до установки можно через `emerge -pv gui-terms/alacritty`. Для **macOS** и **Windows** есть готовые сборки в [GitHub Releases](https://github.com/alacritty/alacritty/releases).
 
-# Debian / Ubuntu
-sudo apt install alacritty          # есть в universe; свежее — PPA aslatter/ppa
-
-# Arch
-sudo pacman -S alacritty
-```
-
-> [!danger] Не для роутера/Entware
-> Это графическое X11/Wayland-приложение, требует GPU и дисплея. На ASUS RT-AX56U (Entware) **неприменимо** — ставится на десктоп, а к роутеру подключаешься по [SSH](../Network/SSH/SSH-%D0%91%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B5%20%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE.md).
+Для работы с роутером на **Entware** установи Alacritty на компьютер и подключайся к роутеру по [SSH](../Network/SSH/SSH-%D0%91%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B5%20%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE.md). Графическая сессия нужна только на компьютере.
 
 ## ⚙️ Конфиг (`~/.config/alacritty/alacritty.toml`)
 
-> [!warning] Формат TOML, а не YAML
-> Со свежих версий (0.13+) Alacritty перешёл с `alacritty.yml` на **`alacritty.toml`**. Старые YAML-конфиги из интернета **не подойдут** — нужен TOML. Также `import` теперь живёт в таблице `[general]`.
+Alacritty работает и без конфига. Чтобы изменить настройки, создай файл самостоятельно. В Linux и macOS обычно используют `~/.config/alacritty/alacritty.toml`. Если задан `XDG_CONFIG_HOME`, используй `$XDG_CONFIG_HOME/alacritty/alacritty.toml`. В Windows путь — `%APPDATA%\alacritty\alacritty.toml`.
 
-Файл ищется по порядку: `$XDG_CONFIG_HOME/alacritty/alacritty.toml` → `$HOME/.config/alacritty/alacritty.toml` → `$HOME/.alacritty.toml` → `/etc/alacritty/alacritty.toml` (Windows: `%APPDATA%\alacritty\alacritty.toml`).
+Если непонятно, какой файл загрузился, запусти `alacritty -vv` из другого терминала. В выводе найди `Configuration files loaded from`. Проверить конкретный файл можно через `alacritty -vv --config-file ~/.config/alacritty/alacritty.toml`.
+
+### Базовый TOML для Linux с 0.14
+
+В примере 20 000 строк истории, отступы по 10 пикселей при масштабе 1, тёмный фон и две дополнительные комбинации клавиш. Шрифт и оболочку Alacritty выберет из системных настроек.
+
+<details open>
+<summary>alacritty.toml для 0.14 и новее</summary>
 
 ```toml
-# ── Общее ──────────────────────────────────────────────
 [general]
-import = ["~/.config/alacritty/themes/dracula.toml"]   # модульные конфиги/темы
 live_config_reload = true
+# import = ["themes/dracula.toml"]
 
-# ── Окно ───────────────────────────────────────────────
 [window]
 padding = { x = 10, y = 10 }
 opacity = 0.95
-decorations = "Full"           # Full | None | Transparent | Buttonless
-startup_mode = "Windowed"      # Windowed | Maximized | Fullscreen
+decorations = "Full"
+startup_mode = "Windowed"
 
-# ── Прокрутка ──────────────────────────────────────────
 [scrolling]
-history = 10000                # строк в буфере (макс. 100000)
+history = 20000
 multiplier = 3
 
-# ── Шрифт ──────────────────────────────────────────────
 [font]
 size = 12.0
-normal = { family = "JetBrains Mono", style = "Regular" }
-bold   = { style = "Bold" }    # family наследуется от normal
+# normal = { family = "JetBrains Mono", style = "Regular" }
 
-# ── Цвета (если не подключаешь тему через import) ──────
 [colors.primary]
 background = "#1e1e2e"
 foreground = "#cdd6f4"
 
-# ── Курсор ─────────────────────────────────────────────
 [cursor]
-style = { shape = "Block", blinking = "Off" }   # Block | Underline | Beam
+style = { shape = "Block", blinking = "Off" }
 
-# ── Оболочка ───────────────────────────────────────────
 [terminal]
-shell = { program = "/bin/bash", args = ["--login"] }
+# shell = { program = "/bin/bash", args = ["--login"] }
 
-# ── Клавиши ────────────────────────────────────────────
 [keyboard]
 bindings = [
-  { key = "V", mods = "Control|Shift", action = "Paste" },
-  { key = "C", mods = "Control|Shift", action = "Copy"  },
-  { key = "Equals", mods = "Control",  action = "IncreaseFontSize" },
-  { key = "Minus",  mods = "Control",  action = "DecreaseFontSize" },
+  { key = "N", mods = "Control|Shift", action = "CreateNewWindow" },
+  { key = "F11", action = "ToggleFullscreen" },
 ]
 ```
 
-> [!tip] Темы через import
-> Держи цветовые схемы отдельными `.toml` и подключай через `[general].import` — удобно переключать. Готовые темы есть в репозитории [alacritty/alacritty-theme](https://github.com/alacritty/alacritty-theme). Поскольку `live_config_reload = true`, правки применяются без перезапуска.
+</details>
+
+- **История.** Максимум `history` — 100 000 строк. Значение `0` отключает историю. `multiplier` задаёт скорость прокрутки.
+- **Шрифт и оболочка.** Если установлен JetBrains Mono, раскомментируй `normal`. Если нужен именно Bash в режиме входа, раскомментируй `shell` в `[terminal]`.
+- **Курсор.** Вместо `"Block"` можно указать `"Beam"` или `"Underline"`. При `blinking = "Off"` приложение в терминале может включить мигание. Значение `"Never"` запрещает его полностью.
+- **Новые клавиши.** `Ctrl+Shift+N` создаёт окно, `F11` переключает полноэкранный режим. Эти привязки добавлены в примере. Если в конфиге уже есть `[keyboard]`, допиши элементы в текущий массив `bindings`.
+
+### Темы и порядок загрузки
+
+Скачай нужную схему из [alacritty-theme](https://github.com/alacritty/alacritty-theme/tree/master/themes) и положи её рядом с конфигом в подкаталог `themes/`. Для файла `themes/dracula.toml` раскомментируй `import` в `[general]`. Относительный путь отсчитывается от файла, в котором он указан.
+
+Alacritty читает импорты по порядку, затем применяет основной файл. Чтобы фон и текст тоже взялись из темы, убери из примера секцию `[colors.primary]` вместе с двумя строками цветов. Если хочешь сохранить свои цвета поверх темы, оставь её.
+
+### Масштаб шрифта через Ctrl и колесо мыши с 0.17
+
+Добавь блок к основному конфигу. Если секция `[mouse]` уже есть, объедини привязки в один массив.
+
+<details open>
+<summary>Увеличение и уменьшение шрифта в Alacritty 0.17.0</summary>
+
+```toml
+[mouse]
+bindings = [
+  { mouse = "WheelUp", mods = "Control", action = "IncreaseFontSize" },
+  { mouse = "WheelDown", mods = "Control", action = "DecreaseFontSize" },
+]
+```
+
+</details>
+
+Удерживай `Ctrl` и прокрути колесо. Обычная прокрутка без `Ctrl` продолжит листать историю. Вернуть размер из конфига можно через `Ctrl+0`.
+
+## 🔄 Старые версии и миграция
+
+### YAML для 0.11 и 0.12
+
+В Debian 12 и Ubuntu 24.04 со штатным пакетом используй `~/.config/alacritty/alacritty.yml`. Здесь оболочка задана явно. Если хочешь оставить системную, убери блок `shell`.
+
+<details>
+<summary>Минимальный alacritty.yml для старых пакетов</summary>
+
+```yaml
+live_config_reload: true
+window:
+  padding: { x: 10, y: 10 }
+scrolling:
+  history: 20000
+font:
+  size: 12.0
+shell:
+  program: /bin/bash
+  args: ["--login"]
+```
+
+</details>
+
+### Переход на современный TOML
+
+В **0.13** параметры `import`, `live_config_reload`, `working_directory`, `ipc_socket` и `shell` находились в корне TOML, до первой секции. С **0.14** первые четыре относятся к `[general]`, а `shell` — к `[terminal]`. Команда миграции с 0.14 умеет обновлять и ранний TOML.
+
+1. После обновления Alacritty сохрани резервную копию конфига и подключаемых файлов. Миграция проходит по импортам и может изменить существующий TOML на месте.
+2. Посмотри результат без записи через `alacritty migrate --dry-run -c ~/.config/alacritty/alacritty.yml`. Для перехода с 0.13 укажи путь к `alacritty.toml`.
+3. Проверь секции и пути. Если всё верно, повтори команду без `--dry-run`. Для YAML рядом появится `alacritty.toml`. Если такой файл уже есть, сначала сохрани его отдельно.
+4. Запусти `alacritty -vv --config-file ~/.config/alacritty/alacritty.toml` и проверь сообщения о загрузке.
+
+> [!tip] Как обрабатывать импорты отдельно
+> Добавь `--skip-imports` к команде предпросмотра и к команде записи. Затем перенеси подключённые файлы по отдельности и сверь пути в `[general]`. В выводе `--dry-run` есть служебные строки, поэтому перенаправлять весь вывод в `alacritty.toml` не стоит.
+
+## 🪟 Управление работающим окном
+
+В Unix команда `alacritty msg` связывается с работающим процессом через локальный сокет (IPC). По умолчанию `ipc_socket` включён. Запускай команды прямо в нужном окне Alacritty, где уже заданы `ALACRITTY_SOCKET` и `ALACRITTY_WINDOW_ID`.
+
+| Задача | Команда |
+| :--- | :--- |
+| Посмотреть действующие настройки в JSON с 0.16 | `alacritty msg get-config` |
+| Временно изменить размер шрифта в текущем окне | `alacritty msg config 'font.size=16.0'` |
+| Сбросить все временные изменения, сделанные через IPC для окна | `alacritty msg config --reset` |
+| Открыть ещё одно окно того же процесса в текущем каталоге | `alacritty msg create-window --working-directory "$PWD"` |
+
+Так можно подобрать размер шрифта и затем записать его в `[font]`. Изменения через `msg config` сохраняются только в работающем процессе.
 
 ## ⌨️ Горячие клавиши по умолчанию
 
-Вкладок/сплитов нет by design — клавиши только для текста/поиска/шрифта (Linux/Windows):
+### Linux и Windows, Alacritty 0.17.0
 
 | Сочетание | Действие |
 | :--- | :--- |
-| `Ctrl+Shift+C` / `V` | копировать / вставить |
-| `Ctrl+Shift+F` / `B` | поиск вперёд / назад |
-| `Ctrl+Shift+Space` | переключить vi-режим |
-| `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | шрифт +/−/сброс |
-| `Shift+PageUp` / `PageDown` | прокрутка на страницу |
-| `Shift+Home` / `End` | в начало / конец буфера |
-| `Ctrl+L` | очистить экран |
+| `Ctrl+Shift+C` / `Ctrl+Shift+V` | Скопировать выделение / вставить из буфера обмена |
+| `Ctrl+Shift+F` / `Ctrl+Shift+B` | Искать вперёд / назад |
+| `Enter` / `Shift+Enter` / `Esc` | В обычном поиске перейти к следующему или предыдущему совпадению либо выйти |
+| `Ctrl+Shift+O` | Показать метки ссылок. Набери метку, чтобы открыть ссылку |
+| `Ctrl+Shift+Space` | Войти в vi-режим или выйти из него |
+| `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Увеличить, уменьшить или сбросить размер шрифта |
+| `Shift+PageUp` / `Shift+PageDown` | Прокрутить историю на страницу |
+| `Shift+Home` / `Shift+End` | Перейти в начало / конец истории |
 
-## ⚖️ Сравнение терминалов
+`Ctrl+L` в обычном режиме убирает сообщение Alacritty и передаёт управляющий символ приложению. В Bash с Readline это обычно очищает экран. История прокрутки остаётся доступной.
 
-| | [Rio](Rio%20%E2%80%94%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20WebGPU%20%28Rust%29.md) | Alacritty | [kitty](kitty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20kittens%20%D0%B8%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%BE%D0%B9%20%28OpenGL%29.md) | [Konsole](Konsole%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20KDE%20%28%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D0%B8%2C%20split-view%2C%20Qt%29.md) |
-| :--- | :--- | :--- | :--- | :--- |
-| Рендер | Vulkan (Linux), Metal (macOS), wgpu (Windows) | **OpenGL** | OpenGL | Qt (CPU) |
-| Вкладки/сплиты | да | **нет** (tmux/WM) | да | да |
-| Картинки | Kitty/iTerm2/Sixel | нет | свой протокол + Sixel | нет |
-| Настройка | TOML-конфиг | TOML-конфиг | конфиг | GUI/профили |
-| Скриптинг/расширения | — | — | kittens + remote | D-Bus / KPart |
-| Windows | нативно | нативно | только WSL | нет |
-| Язык / лицензия | Rust / MIT | Rust / Apache-MIT | Python+C+Go / GPL-3 | C++/Qt / GPL-2 |
-| Вес | средний | **лёгкий** | средний | тяжелее |
+### Как скопировать строку без мыши
 
-## 💡 Когда выбирать
+1. Нажми `Ctrl+Shift+Space`. В vi-режиме перемещайся клавишами `h`, `j`, `k`, `l`.
+2. Найди нужную строку через `/` и `Enter`. Перейти между совпадениями можно через `n` и `N`.
+3. Нажми `Shift+V` для выделения строки, затем `y` для копирования. Для выделения по символам используй `v`, для прямоугольной области — `Ctrl+V`.
+4. Вернись к вводу через `i`. С версии 0.16 клавиша `Shift+Y` копирует от курсора до конца строки без предварительного выделения.
 
-- Нужен **максимально быстрый и стабильный** терминал, а вкладки/сплиты ты и так держишь на [tmux](tmux%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8%29.md) или WM.
-- Ценишь минимализм и предсказуемость, не нужен «комбайн».
-- Если хочется вкладок/сплитов/картинок **внутри** терминала — смотри [Rio](Rio%20%E2%80%94%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20WebGPU%20%28Rust%29.md).
+Если приложение перехватывает мышь, удерживай `Shift` во время выделения. В полноэкранных программах, которые используют альтернативный экран, прокруткой часто управляет сама программа.
+
+## 🔌 SSH, tmux и ошибка unknown terminal
+
+После входа по SSH программы на сервере ориентируются на переменную `TERM`. Если локально есть описание `alacritty` в базе terminfo, Alacritty обычно задаёт `TERM=alacritty`. На удалённой машине такой записи может не оказаться. Тогда `clear`, `less` или редактор могут сообщить `unknown terminal` либо `Error opening terminal`.
+
+1. В удалённой оболочке выполни `echo "$TERM"` и `infocmp "$TERM"`. Проверяй значение в том окружении, где возникла ошибка. Внутри мультиплексора оно может отличаться.
+2. Если `infocmp` установлен, но запись отсутствует, установи на сервере описание терминала. В [инструкции Alacritty](https://github.com/alacritty/alacritty/blob/v0.17.0/INSTALL.md#terminfo) есть исходник и команда для `tic`. Для установки в домашний каталог можно указать `tic -x -o ~/.terminfo alacritty.info` из каталога с [файлом alacritty.info](https://github.com/alacritty/alacritty/blob/v0.17.0/extra/alacritty.info).
+3. Если нужно подключиться сразу и сервер знает `xterm-256color`, для одного подключения из локальной оболочки подойдёт `TERM=xterm-256color ssh user@host`. Подставь имя пользователя и адрес сервера. Это временный режим совместимости.
+
+Чтобы продолжить работу после разрыва соединения, запускай [tmux](tmux%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8%29.md) или [GNU Screen](screen%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20GNU%20Screen%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%B8%29.md) на удалённой машине. Окно Alacritty можно закрыть, затем снова подключиться по SSH и вернуться в сессию.
+
+## ⚖️ Когда выбирать Alacritty
+
+| Задача | Что выбрать |
+| :--- | :--- |
+| Отдельные окна, поиск по истории и текстовый конфиг в паре с tmux или оконным менеджером | **Alacritty** |
+| Нужны встроенные вкладки, сплиты, показ изображений и выпадающее окно Quake | [Rio](Rio%20%E2%80%94%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20WebGPU%20%28Rust%29.md) |
+| Нужны графический протокол kitty, расширения kittens и удалённое управление | [kitty](kitty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20kittens%20%D0%B8%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%BE%D0%B9%20%28OpenGL%29.md) |
+| Нужны профили с графическим редактором и интеграция с KDE | [Konsole](Konsole%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20KDE%20%28%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D0%B8%2C%20split-view%2C%20Qt%29.md) |
 
 ## 🔗 Ссылки
 
-- Репозиторий: [github.com/alacritty/alacritty](https://github.com/alacritty/alacritty) · сайт: [alacritty.org](https://alacritty.org) · темы: [alacritty/alacritty-theme](https://github.com/alacritty/alacritty-theme)
-- Обзор: [habr.com/ru/articles/746730](https://habr.com/ru/articles/746730/)
-- Связанные: [Rio — GPU-терминал на Rust](Rio%20%E2%80%94%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20WebGPU%20%28Rust%29.md) · [kitty — kittens и графика](kitty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20kittens%20%D0%B8%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%BE%D0%B9%20%28OpenGL%29.md) · [Konsole — терминал KDE](Konsole%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20KDE%20%28%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D0%B8%2C%20split-view%2C%20Qt%29.md) · [tmux — мультиплексор](tmux%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8%29.md) · [SSH — базовое руководство](../Network/SSH/SSH-%D0%91%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B5%20%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE.md)
+- [Сайт Alacritty](https://alacritty.org) · [Репозиторий](https://github.com/alacritty/alacritty) · [Релизы](https://github.com/alacritty/alacritty/releases)
+- [Настройки TOML](https://alacritty.org/config-alacritty.html) · [Горячие клавиши](https://alacritty.org/config-alacritty-bindings.html) · [Команды alacritty msg](https://github.com/alacritty/alacritty/blob/v0.17.0/extra/man/alacritty-msg.1.scd)
+- [Старый пример YAML для 0.12.2](https://github.com/alacritty/alacritty/blob/v0.12.2/alacritty.yml) · [Темы](https://github.com/alacritty/alacritty-theme) · [Обзор на Хабре](https://habr.com/ru/articles/746730/)
 
 #Terminal #Alacritty #OpenGL #Rust #Linux
