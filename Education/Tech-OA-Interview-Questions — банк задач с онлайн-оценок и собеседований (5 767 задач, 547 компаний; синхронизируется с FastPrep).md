@@ -69,6 +69,7 @@ tags:
 
 ## Связанные заметки
 
+- [Tech-OA-Questions — онлайн-отбор по компаниям, CSV и JSONL от TrueInterview](Tech-OA-Questions%20%E2%80%94%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%BE%D1%82%D0%B1%D0%BE%D1%80%D0%B0%20%D0%BF%D0%BE%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%D0%BC%20%28TrueInterview%29.md)
 - [19 паттернов алгоритмических задач для собеседований (ByteByteGo)](../Programming/Algorithm/19%20%D0%BF%D0%B0%D1%82%D1%82%D0%B5%D1%80%D0%BD%D0%BE%D0%B2%20%D0%B0%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%BE%D0%B1%D0%B5%D1%81%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9%20%28ByteByteGo%20Coding%20Patterns%29%20%E2%80%94%20%D1%87%D1%82%D0%BE%20%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B8%20%D0%B3%D0%B4%D0%B5%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE.md) — с чего начинать подготовку по алгоритмам
 - [Algo Lab — интерактивные уроки по алгоритмам](../Programming/Algorithm/Algo-Lab.md) — практика
 - [Designed to Scale — разбор проектирования сокращателя ссылок, ленты новостей и чата](../Programming/System-Design/Designed%20to%20Scale%20%E2%80%94%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%20%D0%BF%D0%BE%20System%20Design%20%2840%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%29.md)
