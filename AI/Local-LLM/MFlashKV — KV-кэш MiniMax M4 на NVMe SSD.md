@@ -73,6 +73,7 @@ tags:
 
 ## 🔗 Ссылки
 
+- [ModelMap — расчёт объёма KV-кэша для разных длин контекста](ModelMap%20%E2%80%94%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%B0%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D1%8B%20%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B5%D0%B9%20%D0%B8%20%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82%20VRAM.md)
 - [Пост «Не баг, а фича» от 7 декабря 2026 года](https://t.me/bugnotfeature/29612)
 - [Статья MFlashKV на arXiv](https://arxiv.org/abs/2612.09588) · [Рисунок 13 и таблица 3 в PDF из репозитория](https://github.com/MiniMax-AI/MFlashKV/blob/dd5f95365746e640d414a53e303b31dc27c28cdf/docs/MFlashKV-MiniMax.pdf)
 - [API, время жизни буферов и обработка ошибок](https://github.com/MiniMax-AI/MFlashKV/blob/dd5f95365746e640d414a53e303b31dc27c28cdf/API_IOLINK.md)
