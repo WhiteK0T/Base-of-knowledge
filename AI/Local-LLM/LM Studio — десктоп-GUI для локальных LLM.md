@@ -39,7 +39,7 @@ chmod +x LM-Studio-*.AppImage
 ```
 
 > [!note] Зависимости AppImage
-> Нужен FUSE для запуска AppImage (`sys-fs/fuse` на Gentoo, `libfuse2` на Debian/Ubuntu, `fuse2` на Arch). Требуется x86_64-десктоп с GUI; на сервере без графики смысла нет.
+> Если AppImage запрашивает `libfuse.so.2`, установи [библиотеку FUSE 2](../../Linux/Filesystems/FUSE%20%E2%80%94%20%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20%D0%B2%20%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%82%D0%B2%D0%B5%20%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F%20Linux.md) (`sys-fs/fuse:0` на Gentoo, `libfuse2t64` на Debian 13 / Ubuntu 24.04, `libfuse2` на Debian 12 / Ubuntu 22.04, `fuse2` на Arch). Требуется x86_64-десктоп с GUI; на сервере без графики смысла нет.
 
 ### Windows / macOS
 
