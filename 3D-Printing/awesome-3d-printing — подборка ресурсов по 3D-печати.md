@@ -54,6 +54,7 @@ tags:
 
 - Репозиторий: [github.com/ad-si/awesome-3d-printing](https://github.com/ad-si/awesome-3d-printing)
 - Источник новости: [@open_source_friend](https://t.me/open_source_friend/5673)
+- [Open Maker — параметрические модели по описанию, проверка геометрии и экспорт STL, 3MF и STEP](Open%20Maker%20%E2%80%94%20%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%203D-%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8%20%D1%81%20%D0%98%D0%98%20%D0%B8%20%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%BA%20%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D0%B8.md)
 - Связанные: [awesome-drones (подборка по дронам)](../Drones/awesome-drones%20%E2%80%94%20%D0%BF%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%BA%D0%B0%20%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BE%D0%B2%20%D0%BF%D0%BE%20%D0%B4%D1%80%D0%BE%D0%BD%D0%B0%D0%BC.md) · [ESP32 (обзор и выбор)](../Electronics/ESP32%20%E2%80%94%20%D0%BE%D0%B1%D0%B7%D0%BE%D1%80%20%D0%B8%20%D0%B2%D1%8B%D0%B1%D0%BE%D1%80%20%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%D0%B0%20%282026%29.md)
 
 #3DPrinting #3DПечать #Awesome #Reference #Catalog
