@@ -91,6 +91,7 @@ tags:
 
 ## 🔗 Ссылки
 
+- [GLM-5.4 Uncensored — как AtomicChat распределила точность весов и измеряла отказы в двух сборках GGUF](GLM-5.4%20Uncensored%20%28AtomicChat%29%20%E2%80%94%20%D0%BA%D0%B2%D0%B0%D0%BD%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20GSQ-RCO%2C%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C%20%D0%B8%20%D1%82%D0%B5%D1%81%D1%82%D1%8B%20%D0%BE%D1%82%D0%BA%D0%B0%D0%B7%D0%BE%D0%B2.md)
 - [История обновлений Atomic Chat](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF/commits/main)
 - [Руководство Atomic Chat по выбору сборки для CPU, видеокарт и Mac](https://atomic.chat/blog/guides/how-to-run-qwen-4-35b-uncensored-locally)
 - [Qwen4-35B-A3B — архитектура, контекст, MTP и GGUF от Unsloth](Qwen4-35B-A3B%20%E2%80%94%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B0%D1%8F%20%D0%B3%D0%B8%D0%B1%D1%80%D0%B8%D0%B4%D0%BD%D0%B0%D1%8F%20MoE-%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C%20Alibaba%20%281M%20%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BA%D1%81%D1%82%2C%20%D1%8D%D0%BD%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%2C%20GGUF%29.md)
