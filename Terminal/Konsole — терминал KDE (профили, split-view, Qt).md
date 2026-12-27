@@ -1,5 +1,6 @@
 ---
 создал заметку: 2026-06-16T15:30:00
+обновлено: 2026-12-27
 author: WhiteK0T
 tags:
   - Terminal
@@ -117,22 +118,36 @@ DefaultProfile=Coding.profile
 
 ## ⚖️ Сравнение терминалов
 
-| | [Rio](Rio%20%E2%80%94%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20WebGPU%20%28Rust%29.md) | [Alacritty](Alacritty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20OpenGL%20%28%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%29.md) | [kitty](kitty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20kittens%20%D0%B8%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%BE%D0%B9%20%28OpenGL%29.md) | Konsole |
-| :--- | :--- | :--- | :--- | :--- |
-| Рендер | Vulkan (Linux), Metal (macOS), wgpu (Windows) | OpenGL | OpenGL | **Qt (CPU)** |
-| Вкладки/сплиты | да | нет | да | да |
-| Картинки | Kitty/iTerm2/Sixel | нет | свой протокол + Sixel | нет |
-| Настройка | TOML-конфиг | TOML-конфиг | конфиг | **GUI/профили** |
-| Скриптинг/расширения | — | — | kittens + remote | **D-Bus / KPart** |
-| Windows | нативно | нативно | только WSL | нет |
-| Язык / лицензия | Rust / MIT | Rust / Apache-2.0 | Python+C+Go / GPL-3 | C++/Qt / GPL-2 |
-| Вес | средний | лёгкий | средний | **тяжелее** (KDE/Qt) |
+| Терминал | Организация работы | Настройка и управление | Когда пригодится |
+| :--- | :--- | :--- | :--- |
+| [Rio](Rio%20%E2%80%94%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20WebGPU%20%28Rust%29.md) | Вкладки, сплиты, окно Quake | TOML, сочетания клавиш | Нативный Vulkan в Linux, изображения и работа с выводом через OSC 133 |
+| [Alacritty](Alacritty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20OpenGL%20%28%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%29.md) | Отдельные окна в Linux, панели через tmux или оконный менеджер | TOML с 0.13, IPC в Unix | Минималистичный OpenGL-терминал, поиск и копирование в vi-режиме |
+| [kitty](kitty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20kittens%20%D0%B8%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%BE%D0%B9%20%28OpenGL%29.md) | Вкладки и раскладки панелей | `kitty.conf`, kittens, удалённое управление | Изображения в терминале и автоматизация раскладок |
+| **Konsole** | Вкладки и разделение окна | Графические профили, D-Bus, KPart | Интеграция с KDE и настройка профилей без правки файлов |
+| [Horizon](Horizon%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%C2%AB%D0%B1%D0%B5%D1%81%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B9%20%D1%85%D0%BE%D0%BB%D1%81%D1%82%C2%BB%20%D0%BD%D0%B0%20GPU%20%28Rust%29.md) | Свободное размещение панелей на холсте | Рабочие пространства и визуальные раскладки | Обзор множества терминалов и агентов на одной доске |
+| [Rex](Rex%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%B8%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20Superlogical.md) | Сессии, вкладки и панели на сервере | `rex` CLI, Lua, API | Возврат к работающим процессам с другого устройства. В Linux доступны сервер и CLI, графический клиент ещё в разработке |
+| [Warp](Warp%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%B0%D0%BC%D0%B8%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B8%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%D0%B8.md) | Вкладки, панели и блоки команд | Панель настроек, `settings.toml`, Workflows | Фильтрация готового вывода, повтор команд и работа с агентами |
+
+<details>
+<summary>Платформы, графика и лицензии</summary>
+
+| Терминал | Графическая часть | Поддержка Windows | Лицензия или условия |
+| :--- | :--- | :--- | :--- |
+| Rio | Rust, Vulkan в Linux, Metal в macOS, wgpu в Windows | Нативная сборка | MIT |
+| Alacritty | Rust, OpenGL | Нативная сборка с ConPTY | Apache 2.0 |
+| kitty | OpenGL, протокол Kitty Graphics, `kitten icat` | Нативной сборки нет | GPL v3 |
+| Konsole | C++ и Qt, интеграция с KDE | [Доступны ночные сборки KDE](https://apps.kde.org/system/konsole/) | [GPL v2 или новее](https://github.com/KDE/konsole/blob/master/src/main.cpp) для основной программы |
+| Horizon | Rust, wgpu, двумерный холст | [Сборка x64 для v0.2.7](https://github.com/peters/horizon/releases/tag/v0.2.7) | MIT |
+| Rex | Клиент на базе libghostty, отдельный сервер | Сервер доступен, графический клиент в бете | [Бесплатное использование](https://www.superlogical.com/rex/download) |
+| Warp | Rust, в Linux нужен OpenGL ES 3.0+ или Vulkan | Нативная сборка | [AGPL v3 для клиента, MIT для библиотек интерфейса](https://github.com/warpdotdev/warp#licensing) |
+
+</details>
 
 ## 💡 Когда выбирать
 
 - Сидишь на **KDE Plasma** — Konsole самый родной, удобный и без бубна с конфигами.
 - Нужна **настройка мышью**, профили под разные задачи, split-view и интеграция с Dolphin/Kate.
-- Если важны **скорость рендера/минимализм** — [Alacritty](Alacritty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20OpenGL%20%28%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%29.md); **картинки/kittens** — [kitty](kitty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20kittens%20%D0%B8%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%BE%D0%B9%20%28OpenGL%29.md); нативный **Vulkan** на Linux — [Rio](Rio%20%E2%80%94%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20WebGPU%20%28Rust%29.md).
+- Если важен **минимализм** — [Alacritty](Alacritty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20OpenGL%20%28%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%29.md); **картинки/kittens** — [kitty](kitty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20kittens%20%D0%B8%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%BE%D0%B9%20%28OpenGL%29.md); нативный **Vulkan** на Linux — [Rio](Rio%20%E2%80%94%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20WebGPU%20%28Rust%29.md).
 
 ## 🔗 Ссылки
 

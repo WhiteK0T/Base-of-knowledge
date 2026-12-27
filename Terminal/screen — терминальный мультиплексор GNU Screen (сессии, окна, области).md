@@ -127,15 +127,17 @@ logfile flush 1
 
 Для перечитывания файла нажми `Ctrl-a :`, введи `source $HOME/.screenrc` и нажми `Enter`. Параметр `defscrollback` задаёт историю для новых окон. Для уже открытого окна выполни `scrollback 5000` через ту же командную строку Screen.
 
-## 💡 Если привык к tmux
+## 💡 Сравнение команд GNU Screen, tmux и Rex
 
-| Действие | GNU Screen | tmux со стандартным префиксом |
-| :--- | :--- | :--- |
-| Новая сессия | `screen -S work` | `tmux new -s work` |
-| Список сессий | `screen -ls` | `tmux ls` |
-| Отсоединиться | `Ctrl-a d` | `Ctrl-b d` |
-| Вернуться | `screen -r work` | `tmux attach -t work` |
-| Открыть две оболочки рядом | <code>Ctrl-a &#124;</code> → `Ctrl-a Tab` → `Ctrl-a c` | `Ctrl-b %` |
+| Действие | GNU Screen | tmux со стандартным префиксом | [Rex](Rex%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%B8%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20Superlogical.md) |
+| :--- | :--- | :--- | :--- |
+| Новая сессия | `screen -S work` | `tmux new -s work` | `rex new work` |
+| Список сессий | `screen -ls` | `tmux ls` | `rex ls` |
+| Отсоединиться | `Ctrl-a d` | `Ctrl-b d` | Закрыть клиент, оставив сервер запущенным |
+| Вернуться | `screen -r work` | `tmux attach -t work` | Выбрать `work` в клиенте Rex |
+| Открыть две оболочки рядом | <code>Ctrl-a &#124;</code> → `Ctrl-a Tab` → `Ctrl-a c` | `Ctrl-b %` | `rex split -s work` в активном окне сессии |
+
+В [Warp](Warp%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%B0%D0%BC%D0%B8%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B8%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%D0%B8.md) и других графических терминалах можно запустить Screen после входа по SSH. Восстановление вкладок терминала и повторное подключение к удалённой сессии решают разные задачи.
 
 ## 🔗 Ссылки
 
