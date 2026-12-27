@@ -12,65 +12,127 @@ tags:
 Источник:
   - https://t.me/open_source_friend/5669
   - https://github.com/peters/horizon
+  - https://github.com/peters/horizon/releases/tag/v0.2.7
+  - https://github.com/peters/horizon/blob/v0.2.7/README.md
 ---
 
 # 🪟 Horizon — терминальный «бесконечный холст» на GPU (Rust)
 
-**Horizon** ([github.com/peters/horizon](https://github.com/peters/horizon), автор `peters`, MIT) — GPU-ускоренный «терминальный борд»: вместо вкладок и тайлов даёт **бесконечный 2D-холст**, где каждая сессия — это **панель**, которую можно ставить, двигать, ресайзить и группировать, как стикеры на whiteboard. Написан на **Rust**, рендер через **wgpu**. Молодой проект (~654★, v0.2.6, май 2026), собран автором «за 3 дня» с помощью [Claude Code](../AI/Agents/Claude/Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md)/Codex.
+**[Horizon](https://github.com/peters/horizon)** — графический терминал, где панели размещаются на общем двумерном холсте. Для каждого проекта можно создать рабочую область, открыть рядом оболочку, изменения Git и панель агента. Уменьши масштаб, чтобы видеть сразу несколько проектов, или разверни одну панель на весь экран.
 
-> [!warning] Уточнение к посту — это СВОЙ терминал, а не «интеграция с популярными эмуляторами»
-> Пост пишет, что Horizon «интегрируется с популярными эмуляторами». Точнее: это **самостоятельный терминал-эмулятор**, который внутри использует **движок `alacritty_terminal`** (библиотеку от [Alacritty](Alacritty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20OpenGL%20%28%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%29.md)) — он **не плагин** к kitty/Alacritty. А вот что он реально интегрирует — это **AI-CLI-агентов** (Claude Code, OpenCode, Gemini CLI, KiloCode).
+Horizon написан на Rust и распространяется под MIT. Интерфейс построен на `egui` и `eframe`, отрисовка идёт через `wgpu`. За эмуляцию терминала отвечает `alacritty_terminal` из проекта [Alacritty](Alacritty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20OpenGL%20%28%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%29.md).
 
-> [!info] wgpu и движок Alacritty
-> Рендер — через **wgpu** (Vulkan/Metal/DX12/OpenGL), UI — immediate-mode **egui/eframe**, терминальная эмуляция — **alacritty_terminal**, палитра — Catppuccin. По связке «GPU-рендер + переиспользование кода Alacritty» идейно близок к [Rio](Rio%20%E2%80%94%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20WebGPU%20%28Rust%29.md), но другой парадигмы интерфейса (холст вместо вкладок).
+> [!info] Стабильная версия и ветка разработки
+> На 27.12.2026 последний опубликованный релиз — **[v0.2.7 от 2 августа 2026 года](https://github.com/peters/horizon/releases/tag/v0.2.7)**. Ниже описана эта версия. В [README ветки main](https://github.com/peters/horizon#get-horizon) уже показаны синхронизация между устройствами, браузерные панели, список машин и трансляция экрана. В готовой сборке 0.2.7 этих функций нет.
 
 ## ✨ Возможности
 
-- **Бесконечный холст:** пан/зум по безграничной поверхности, панели где угодно, **миникарта** в углу для ориентации.
-- **Воркспейсы:** группировка панелей в цвето-кодированные пространства, авто-раскладки **rows / columns / grid** или свободное перетаскивание; Quick Nav для прыжков.
-- **Полная терминальная эмуляция:** 24-битный цвет, поддержка мыши.
-- **AI-агенты из коробки:** Claude Code, OpenCode, Gemini CLI, KiloCode.
-- **Git-панель** со статусом и inline-диффами.
-- **SSH:** обнаружение хостов и управление подключениями.
-- **Персистентность сессий** между перезапусками.
-- **Live-редактор настроек** (YAML с мгновенным превью) и **Markdown-редактор** со сплит-вью.
-
-> [!note] Чем это отличается от tmux
-> [tmux](tmux%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8%29.md) — это **текстовый** мультиплексор, который живёт **на сервере** и переживает обрыв SSH (сессии остаются на удалённой машине). Horizon — **локальное GUI-приложение** с GPU: его «персистентность» про **локальную** раскладку панелей, а не про серверные сессии. Для удалённой персистентности по-прежнему нужен tmux/screen на хосте; Horizon — про **визуальную организацию** множества терминалов на своей машине.
+- **Бесконечный холст.** Панели можно перемещать, менять их размер, группировать в рабочие области и открывать в отдельных окнах. Кнопки `Rows`, `Cols` и `Grid` раскладывают панели по строкам, столбцам или сетке.
+- **Миникарта и Quick Nav.** В 0.2.7 щелчок по рабочей области на миникарте переводит туда фокус, двойной щелчок подбирает масштаб.
+- **Git и Markdown.** Панель Git Changes показывает изменённые файлы и различия в коде. В редакторе Markdown можно держать исходник и предпросмотр рядом.
+- **Удалённые хосты.** Панель Remote Hosts находит хосты из конфигурации [SSH](../Network/SSH/SSH-%D0%91%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B5%20%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE.md) и Tailscale. Для отключённой SSH-панели предусмотрено повторное подключение.
+- **ИИ-агенты.** Есть панели для [Claude Code](../AI/Agents/Claude/Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md), [Codex CLI](../AI/Agents/Codex/Codex%20CLI%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md), OpenCode, Gemini CLI, KiloCode и Pi. Соответствующий CLI нужно установить и настроить отдельно. Возврат к прежнему диалогу зависит от возможностей агента.
+- **Голосовой ввод.** В 0.2.7 локальная диктовка доступна при сборке из исходников с возможностью `speech`. Для неё потребуются модель и микрофон.
 
 ## 📦 Установка
 
-Целевые десктоп-системы владельца (Gentoo, Debian/Ubuntu, Arch). Готовые бинарники: **Linux x64, macOS (arm64/x64), Windows x64**.
+На [странице релиза](https://github.com/peters/horizon/releases/tag/v0.2.7) опубликованы архивы и установщики для Linux x86-64, macOS Intel и Apple Silicon, а также Windows x64. Для Windows важно различать готовый выпуск и дальнейшую разработку. В [текущем списке поддерживаемых платформ](https://github.com/peters/horizon/blob/main/docs/platform-support.md) остались Linux и macOS.
 
-```bash
-# Debian/Ubuntu — Snap (проверь имя: snap find horizon) либо бинарь из релизов GitHub
-sudo snap install horizon
+### Готовая сборка для Linux x86-64
 
-# Arch — готовый бинарь из релизов, AUR (если появится) или сборка через cargo (ниже)
+1. Проверь архитектуру через `uname -m` и версию glibc через `getconf GNU_LIBC_VERSION`. Для файла из релиза 0.2.7 нужна **glibc 2.39 или новее**.
+2. Скачай в пустой каталог [horizon-linux-x64.tar.gz](https://github.com/peters/horizon/releases/download/v0.2.7/horizon-linux-x64.tar.gz) и [SHA256SUMS.txt](https://github.com/peters/horizon/releases/download/v0.2.7/SHA256SUMS.txt).
+3. Выполни `sha256sum -c SHA256SUMS.txt --ignore-missing`. Убедись, что проверка прошла именно для `horizon-linux-x64.tar.gz`.
+4. Распакуй архив командой `tar -xzf horizon-linux-x64.tar.gz`. Внутри лежит исполняемый файл `horizon`. Для пробного запуска достаточно `./horizon`.
+5. Для установки в домашний каталог используй `install -Dm755 horizon ~/.local/bin/horizon`. Если `~/.local/bin` входит в `PATH`, дальше запускай `horizon`.
 
-# Gentoo — пакета в дереве нет: собрать из исходников
-#   нужны Rust 1.88+, Git LFS и системные dev-заголовки для GPU-рендера
-git lfs install
-cargo install --git https://github.com/peters/horizon
-#   или: git clone … && cd horizon && cargo run --release
+| Система | Какой вариант выбрать |
+| :--- | :--- |
+| Gentoo | На amd64 с подходящей glibc используй архив. Для сборки из исходников выбери тег `v0.2.7` и проверь зависимости ниже |
+| Debian / Ubuntu | Если glibc подходит, используй архив. Для Snap в [манифесте 0.2.7](https://github.com/peters/horizon/blob/v0.2.7/snap/snapcraft.yaml) указаны имя `horizon-ui` и режим `classic`. Перед установкой проверь публикацию и версию через `snap info horizon-ui` |
+| Arch Linux | Доступны архив и сторонний пакет [horizon-terminal-bin в AUR](https://aur.archlinux.org/packages/horizon-terminal-bin). На дату проверки в AUR была версия 0.2.6-1 |
+| macOS / Linux x64 с Homebrew | `brew install peters/horizon/horizon` из [репозитория автора](https://github.com/peters/homebrew-horizon/blob/main/Formula/horizon.rb) |
+| Роутеры с Entware | Открой SSH-панель на рабочей станции и подключись к роутеру из неё |
 
-# macOS / Linux — Homebrew
-brew install horizon          # точное имя/тап уточни на странице релизов
+Для сборки **0.2.7** нужен Git LFS для ресурсов. В [Cargo.toml релиза](https://github.com/peters/horizon/blob/v0.2.7/Cargo.toml) указан минимум Rust 1.88. Склонируй репозиторий командой `git clone --branch v0.2.7 https://github.com/peters/horizon.git`. В каталоге `horizon` выполни `git lfs pull` и `cargo run --release --locked`. У ветки `main` свои [зависимости сборки](https://github.com/peters/horizon/blob/main/AGENTS.md#prerequisites).
+
+> [!warning] Что создаётся при первом запуске
+> Версия 0.2.7 автоматически [синхронизирует файлы интеграции с агентами](https://github.com/peters/horizon/blob/v0.2.7/crates/horizon-ui/src/plugin_install.rs). Помимо `~/.horizon/`, проверь `~/.codex/skills/horizon-notify/`, `~/.agents/skills/horizon-notify/` и `~/.kilocode/skills/horizon-notify/`. Если в них уже есть собственный `SKILL.md` с таким именем, сохрани копию до запуска. Содержимое отличающегося файла может быть заменено.
+
+## 🚀 Первое рабочее пространство
+
+1. Удерживая `Ctrl`, дважды щёлкни по свободному месту холста. Появится рабочая область.
+2. Дважды щёлкни с `Ctrl` уже внутри неё, чтобы добавить терминал. Повтори для второй панели и выбери `Cols` в заголовке области.
+3. Открой одну панель на весь экран через `F11`. Нажми `Esc`, чтобы вернуться к холсту.
+4. Перемещай холст средней кнопкой мыши, меняй масштаб через `Ctrl` и колесо. Если потерял панели за пределами экрана, нажми `Ctrl+Shift+9`.
+
+## ⚙️ Конфиг и запуск сессии
+
+Основной файл — `~/.horizon/config.yaml`. Встроенный редактор открывается через `Ctrl+Shift+,`. Чтобы попробовать отдельную раскладку, сохрани пример как `demo.yaml`, замени `~/projects/demo` на существующий Git-репозиторий и выполни `horizon --config demo.yaml --new-session`.
+
+<details open>
+<summary>demo.yaml — две рабочие области, две оболочки и Git Changes</summary>
+
+```yaml
+version: 8
+
+appearance:
+  theme: dark
+
+workspaces:
+  - name: Project
+    cwd: "~/projects/demo"
+    terminals:
+      - name: Shell
+        kind: shell
+      - name: Changes
+        kind: git_changes
+  - name: Logs
+    cwd: "/tmp"
+    terminals:
+      - name: Inspect
+        kind: shell
+
+shortcuts:
+  new_terminal: Ctrl+Shift+N
+  fit_active_workspace: Ctrl+Shift+9
+  toggle_minimap: Ctrl+Shift+M
 ```
 
-> [!danger] Не для роутера/Entware
-> Horizon — **графическое GPU-приложение** (нужны видеокарта с поддержкой wgpu, дисплей, на Linux — dev-заголовки для рендера). На ASUS RT-AX56U (Entware, без графики) **неприменимо**. К роутеру подключайся по SSH уже из терминала на десктопе.
+</details>
 
-## ⚖️ Трезвая оценка
+В области **Project** появятся оболочка и список изменений Git. В **Logs** откроется отдельная оболочка в `/tmp`. Для каждого элемента `terminals` укажи `name`.
 
-> [!caution] Очень молодой проект
-> v0.2.x, ~654★, написан «за 3 дня» с AI-ассистентом — это **ранняя альфа-стадия**. Ждать стабильности уровня Alacritty/kitty/tmux не стоит: возможны баги, ломающие изменения, прожорливость GPU/RAM на многих панелях. Любопытная идея «терминалы на бесконечном холсте» — да; ежедневный надёжный инструмент — пока под вопросом. Бэкапь конфиг, не клади критичные long-running процессы только в него (для этого — tmux на сервере).
+> [!tip] Если появился пустой холст
+> В примере README релиза указан ключ `panels`. В [структуре WorkspaceConfig версии 0.2.7](https://github.com/peters/horizon/blob/v0.2.7/crates/horizon-core/src/config.rs) список называется **`terminals`**. С ключом `panels` программа может принять файл без ошибки и открыть пустой холст. После исправления проверь шаблон через `--new-session`.
 
-## 💡 Кому интересно
+| Параметр запуска | Результат |
+| :--- | :--- |
+| `--config demo.yaml` | Использовать выбранный файл настроек |
+| `--new-session` | Создать новую сохраняемую сессию из шаблона рабочих областей |
+| `--blank` | Начать с пустого холста |
+| `--ephemeral` | Открыть временную сессию без сохранения её раскладки. Синхронизация файлов интеграции при запуске остаётся активной |
 
-- **Любишь визуальную организацию** и работаешь сразу с кучей терминалов/агентов — холст + воркспейсы + миникарта могут зайти.
-- **Гоняешь AI-CLI** (Claude Code, Gemini CLI, OpenCode) и хочешь их в одном борде с git-панелью и SSH.
-- **Скептически**, если нужен проверенный годами инструмент или удалённая персистентность — тогда классика: [tmux](tmux%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8%29.md) + [Rio](Rio%20%E2%80%94%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20WebGPU%20%28Rust%29.md)/[kitty](kitty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20kittens%20%D0%B8%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%BE%D0%B9%20%28OpenGL%29.md).
+## ⌨️ Горячие клавиши в Linux
+
+| Сочетание | Действие |
+| :--- | :--- |
+| `Ctrl+Shift+N` | Добавить панель терминала |
+| `Ctrl+Shift+K` / `Ctrl+Shift+J` | Перейти к рабочей области / выбрать сессию |
+| `Ctrl+Shift+W` / `Ctrl+Shift+9` | Перейти к активной области с текущим масштабом / вписать её в окно |
+| `Ctrl+Shift+M` / `Ctrl+Shift+B` | Показать или скрыть миникарту / боковую панель |
+| `Ctrl+Shift+H` / `Ctrl+Shift+R` | Открыть список хостов / переподключить отключённую SSH-панель |
+| `Ctrl+Shift+F` | Поиск в терминале |
+| `Ctrl+Shift+C` / `Ctrl+Shift+V` | Скопировать выделение / вставить |
+| `Ctrl+0` / `Ctrl++` / `Ctrl+-` | Вернуть масштаб холста к 100 % / увеличить / уменьшить |
+| `F11` / `Esc` | Развернуть панель / выйти из этого режима |
+| `Ctrl+Shift+F11` | Переключить полноэкранный режим всего окна |
+
+## 💾 Что сохраняется после закрытия
+
+Список сессий хранится в `~/.horizon/sessions/index.yaml`. В каталоге каждой сессии лежат `meta.yaml` и `runtime.yaml` с состоянием холста. Каталог `transcripts/` может содержать вывод терминалов. Учитывай это при переносе настроек на другую машину.
+
+При открытии сохранённой сессии Horizon восстанавливает рабочие области, расположение панелей и записанный вывод. В Linux с версии 0.2.7 также восстанавливается рабочий каталог оболочки. Для задания, которое должно продолжаться после разрыва SSH, запусти [tmux](tmux%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8%29.md) или [GNU Screen](screen%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20GNU%20Screen%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%B8%29.md) на удалённом хосте. Если сессию нужно открывать с разных устройств, посмотри [Rex](Rex%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%B8%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20Superlogical.md).
 
 ## ⚖️ Сравнение терминалов
 
@@ -86,8 +148,8 @@ brew install horizon          # точное имя/тап уточни на с�
 
 ## 🔗 Ссылки
 
-- Репозиторий: [github.com/peters/horizon](https://github.com/peters/horizon) · [релизы](https://github.com/peters/horizon/releases)
-- Источник новости: [@open_source_friend](https://t.me/open_source_friend/5669)
-- Связанные: [Rio (GPU-терминал на Rust)](Rio%20%E2%80%94%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20WebGPU%20%28Rust%29.md) · [Alacritty (GPU-терминал)](Alacritty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D0%BD%D0%B0%20OpenGL%20%28%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%29.md) · [kitty](kitty%20%E2%80%94%20GPU-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%20%D1%81%20kittens%20%D0%B8%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%BE%D0%B9%20%28OpenGL%29.md) · [tmux (мультиплексор)](tmux%20%E2%80%94%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D1%80%20%28%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8%2C%20%D0%BE%D0%BA%D0%BD%D0%B0%2C%20%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8%29.md)
+- [Репозиторий](https://github.com/peters/horizon) · [Релиз 0.2.7](https://github.com/peters/horizon/releases/tag/v0.2.7) · [README версии 0.2.7](https://github.com/peters/horizon/blob/v0.2.7/README.md)
+- [Параметры запуска](https://github.com/peters/horizon/blob/v0.2.7/crates/horizon-ui/src/main.rs) · [Горячие клавиши](https://github.com/peters/horizon/blob/v0.2.7/crates/horizon-core/src/shortcuts.rs) · [Файлы сессий](https://github.com/peters/horizon/blob/v0.2.7/crates/horizon-core/src/horizon_home.rs)
+- Источник новости — [@open_source_friend](https://t.me/open_source_friend/5669)
 
 #Terminal #Horizon #GPU #Rust #Мультиплексор #Linux
