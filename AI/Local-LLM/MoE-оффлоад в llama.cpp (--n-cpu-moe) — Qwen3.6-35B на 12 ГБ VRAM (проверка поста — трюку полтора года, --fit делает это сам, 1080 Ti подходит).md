@@ -291,6 +291,7 @@ sudo systemctl enable --now llama-server
 
 ## 🔗 Ссылки
 
+- [The Ultimate MoE Training Handbook — как число активных экспертов влияет на вычисления и память](../The%20Ultimate%20MoE%20Training%20Handbook%20%E2%80%94%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82%D0%BE%D0%B2%20%28Hugging%20Face%2C%20%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4%29.md)
 - Пост: [t.me/mknewsru/30518](https://t.me/mknewsru/30518) (14.09.2026)
 - XDA: [Old GPUs are finally practical for home server AI](https://www.xda-developers.com/old-gpus-are-finally-practical-for-home-server-ai/) (12.09.2026) · [Qwen3.6-35B-A3B на RTX 3080 Ti](https://www.xda-developers.com/i-replaced-chatgpt-and-claude-with-this-local-llm/) (01.05.2026) · [Gemma 4 26B на GTX 1080](https://www.xda-developers.com/i-built-a-local-llm-workflow-that-runs-on-my-10-year-old-gpu/) (10.05.2026) · [Your old GPU can still run big LLMs](https://www.xda-developers.com/your-old-gpu-can-still-run-llms/) (06.05.2026)
 - llama.cpp: [флаги llama-server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) · [PR #11397 (-ot)](https://github.com/ggml-org/llama.cpp/pull/11397) · [PR #15077 (--n-cpu-moe)](https://github.com/ggml-org/llama.cpp/pull/15077) · [PR #16653 (--fit)](https://github.com/ggml-org/llama.cpp/pull/16653)
