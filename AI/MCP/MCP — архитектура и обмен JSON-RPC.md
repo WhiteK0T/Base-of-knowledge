@@ -63,6 +63,8 @@ MCP использует **JSON-RPC 2.0**. Запрос содержит `jsonrp
 - **[stdio](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio).** Клиент пишет в stdin дочернего процесса и читает stdout. Одно сообщение занимает одну строку UTF-8. Переносы внутри текста экранируются. Логи и приветствия направляй в stderr, после записи ответа сбрасывай буфер.
 - **[Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http).** В редакции 2026-07-28 клиент отправляет POST на единый адрес. Заголовки `MCP-Protocol-Version` и `Mcp-Method` должны совпадать с полями тела. Для `tools/call`, `resources/read` и `prompts/get` нужен ещё `Mcp-Name`. Ответ может прийти одним JSON-объектом или потоком SSE в рамках запроса.
 
+Оба варианта обмена можно воспроизвести на [учебном сервере со словарём терминов](MCP%20%E2%80%94%20%D1%81%D0%B2%D0%BE%D0%B9%20stdio-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%20%D0%BD%D0%B0%20%D1%88%D0%B5%D1%81%D1%82%D0%B8%20%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0%D1%85.md).
+
 ## Как читать ошибки
 
 | Наблюдение | Следующий шаг |
