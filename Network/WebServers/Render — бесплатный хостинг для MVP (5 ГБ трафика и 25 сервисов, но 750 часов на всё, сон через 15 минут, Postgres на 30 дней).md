@@ -143,7 +143,7 @@ Workflows тарифицируются по факту запуска: план 
 
 > Before proceeding, make sure you're comfortable granting your AI tool access to your Render account. **The MCP server supports potentially destructive operations, including modifying a service's environment variables and triggering deploys.**
 
-То есть агент с этим MCP может выкатить деплой и поменять секреты. Подробнее про сам протокол — [MCP — серверы Model Context Protocol](../../AI/Agents/Tooling/MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B%20Model%20Context%20Protocol.md).
+То есть агент с этим MCP может выкатить деплой и поменять секреты. Подробнее про сам протокол — [MCP — серверы Model Context Protocol](../../AI/MCP/MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B%20Model%20Context%20Protocol.md).
 
 Ссылка «со скиллами отсюда» в посте ведёт на их же прошлый пост про rampstack — разбор этого набора: [rampstack-skills — 103 скилла «вместо команды разработки»](../../AI/Skills/rampstack-skills%20%E2%80%94%20103%20%D1%81%D0%BA%D0%B8%D0%BB%D0%BB%D0%B0%20%C2%AB%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8%C2%BB%20%28%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%E2%80%94%2014%20163%20%D1%82%D0%BE%D0%BA%D0%B5%D0%BD%D0%B0%20%D0%B2%20%D1%84%D0%BE%D0%BD%D0%B5%2C%20%D0%BD%D0%B5%D0%B9%D1%80%D0%BE-CEO%20%D0%BD%D0%B5%D1%82%2C%20%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%B6%D0%B8%20%D0%B2%D0%BD%D0%B5%20%D0%BE%D1%85%D0%B2%D0%B0%D1%82%D0%B0%29.md).
 

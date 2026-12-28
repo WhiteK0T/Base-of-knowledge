@@ -128,7 +128,7 @@ tags:
 - **MCP:**
   - подключить локальный сервер — `codex mcp add <имя> -- <команда>`;
   - HTTP-сервер — `codex mcp add <имя> --url <URL>`;
-  - в сессии — `/mcp` (`/mcp verbose` — подробности, `/mcp login <имя>` — OAuth). Подробнее — [MCP — серверы Model Context Protocol](../Tooling/MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B%20Model%20Context%20Protocol.md).
+  - в сессии — `/mcp` (`/mcp verbose` — подробности, `/mcp login <имя>` — OAuth). Подробнее — [MCP — серверы Model Context Protocol](../../MCP/MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B%20Model%20Context%20Protocol.md).
 - **Субагенты:**
   - встроенные — `default`, `worker` (реализация) и `explorer` (чтение кода);
   - свои — TOML-файлы в `.codex/agents/` или `~/.codex/agents/` с полями `name`, `description` и `developer_instructions`, по желанию свои модель и уровень reasoning;

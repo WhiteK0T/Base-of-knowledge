@@ -229,7 +229,7 @@ lightpanda mcp --port 9223
 # инструменты session_new / session_list / session_close; DELETE /mcp закрывает сессию
 ```
 
-Подробнее про сам протокол — [MCP — серверы Model Context Protocol](MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B%20Model%20Context%20Protocol.md).
+Подробнее про сам протокол — [MCP — серверы Model Context Protocol](../../MCP/MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B%20Model%20Context%20Protocol.md).
 
 ### Agent-режим и PandaScript
 
@@ -287,7 +287,7 @@ lightpanda mcp --port 9223
 
 ## Связанные заметки
 
-- [MCP — серверы Model Context Protocol](MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B%20Model%20Context%20Protocol.md) — протокол, по которому Lightpanda отдаёт браузер ИИ-агентам.
+- [MCP — серверы Model Context Protocol](../../MCP/MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B%20Model%20Context%20Protocol.md) — протокол, по которому Lightpanda отдаёт браузер ИИ-агентам.
 - [Cua Driver — компьютерное управление для ИИ-агентов](Cua%20Driver%20%E2%80%94%20%D1%84%D0%BE%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%20%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%28computer%20use%2C%20MCP%29.md) — противоположный подход: агент управляет **настоящим** десктопом и видит картинку.
 - [PixelRAG — RAG по скриншотам страниц](PixelRAG%20%E2%80%94%20RAG%20%D0%BF%D0%BE%20%D1%81%D0%BA%D1%80%D0%B8%D0%BD%D1%88%D0%BE%D1%82%D0%B0%D0%BC%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20HTML%20%28visual%20RAG%2C%20VLM-%D1%8D%D0%BC%D0%B1%D0%B5%D0%B4%D0%B4%D0%B8%D0%BD%D0%B3%D0%B8%2C%20%D0%BF%D0%BB%D0%B0%D0%B3%D0%B8%D0%BD%20Claude%20Code%29.md) — RAG по скриншотам страниц; с Lightpanda несовместим в принципе (нет рендеринга).
 - [hh-ai-agent — ИИ-агент на Ollama+Playwright](../hh-ai-agent%20%28fikstt2%29%20%E2%80%94%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%20%D0%B0%D0%B2%D1%82%D0%BE-%D0%BE%D1%82%D0%BA%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%BD%D0%B0%20HH.ru%20%28Ollama%2BPlaywright%29%20%2B%20%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20%D0%BA%D0%BE%D0%B4%D0%B0.md) — практический пример агента поверх Playwright, кандидат на такую замену.
