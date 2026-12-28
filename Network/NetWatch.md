@@ -160,4 +160,8 @@ ja4:t13d1516h2_8daaf6152771_b186095e22b6
 - [**ESSH**](https://github.com/matthart1983/essh) — SSH-клиент на чистом Rust для параллельной удалённой диагностики.
 - [**NetWatch Cloud**](https://www.netwatchlabs.com) — хостинговый флит-мониторинг: [агент](https://github.com/matthart1983/netwatch-agent), [дашборд](https://github.com/matthart1983/netwatch-dashboard) (Next.js), [SDK](https://github.com/matthart1983/netwatch-sdk).
 
+## 🔗 Связанные заметки
+
+- [WatchYourLAN — инвентаризация устройств в LAN и уведомления о новых MAC-адресах](WatchYourLAN%20%28aceberg%29%20%E2%80%94%20%D0%BB%D1%91%D0%B3%D0%BA%D0%B8%D0%B9%20ARP-%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80%20LAN%20%D1%81%20%D0%B2%D0%B5%D0%B1-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%D0%BE%D0%BC%20%28%D0%B8%D0%BD%D0%B2%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%2C%20%D0%B0%D0%BB%D0%B5%D1%80%D1%82%D1%8B%2C%20Grafana%29%2C%20%D1%87%D1%82%D0%BE%20%D1%8D%D1%82%D0%BE%20%D0%B8%20%D0%BD%D1%8E%D0%B0%D0%BD%D1%81%D1%8B.md)
+
 #NetWatch #Сеть #Rust #Безопасность #TUI
