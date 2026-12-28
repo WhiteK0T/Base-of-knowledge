@@ -597,7 +597,7 @@ python3 server.py book.json < legacy.jsonl
 
 ## 🔗 Ссылки
 
-- [Тот же словарь на Spring AI MCP](Spring%20AI%20MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%20%D0%BD%D0%B0%20Java%20%D0%B8%20Spring%20Boot.md)
+- [Тот же словарь на Spring AI MCP](Spring%20AI%20MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%20%D0%BD%D0%B0%20Java%20%D0%B8%20Spring%20Boot.md) · [Вариант на Python FastMCP](Python%20FastMCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%20%D0%B8%20%D1%82%D0%B5%D1%81%D1%82%D1%8B%20%D1%87%D0%B5%D1%80%D0%B5%D0%B7%20Client.md)
 - [Стандартные потоки](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio) · [Обнаружение возможностей](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) · [Схемы и ошибки инструментов](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
 - [Обзор MCP](MCP%20%E2%80%94%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B%20Model%20Context%20Protocol.md) · [Доступ к инструментам через mcpfs](../Agents/Tooling/mcpfs%20%28OpenAI%29%20%E2%80%94%20MCP-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B%20%D0%BA%D0%B0%D0%BA%20%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%20Linux%20%28FUSE%2C%20virtio-fs%29.md)
 
