@@ -116,5 +116,6 @@ bash install-linux.sh --preview --tag v1.10.1
 - [Сайт и загрузки](https://openmouse.app/download) · [Совместимость по моделям](https://openmouse.app/supported) · [Веб-панель](https://control.openmouse.app/)
 - [Исходники Desktop 1.10.1](https://github.com/OpenMouse-Project/Desktop/tree/v1.10.1) · [Протоколы мышей](https://github.com/OpenMouse-Project/mouse-protocol) · [OpenMouse Bridge](https://github.com/OpenMouse-Project/OpenMouse-Bridge)
 - [Исходный пост «Не баг, а фича»](https://t.me/bugnotfeature/29495)
+- [Second Seat — как выделить вторую USB-мышь и клавиатуру другому игроку](../Windows/Second%20Seat%20%E2%80%94%20%D0%B4%D0%B2%D0%B0%20%D0%B8%D0%B3%D1%80%D0%BE%D0%B2%D1%8B%D1%85%20%D0%BC%D0%B5%D1%81%D1%82%D0%B0%20%D0%BD%D0%B0%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%BC%20%D0%9F%D0%9A%20%D1%81%20Windows%2011.md)
 
 #Приложения #Периферия #Мыши #Linux #Windows #macOS #Инструменты
