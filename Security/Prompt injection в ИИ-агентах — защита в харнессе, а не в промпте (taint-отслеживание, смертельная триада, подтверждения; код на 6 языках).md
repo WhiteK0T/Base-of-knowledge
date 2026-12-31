@@ -1502,6 +1502,7 @@ HTTPServer(("127.0.0.1", PORT), H).serve_forever()
 
 ## 🔗 Ссылки
 
+- [ARTEX и ArtexPot](Vulns/Apps/ARTEX%20%D0%B8%20ArtexPot%20%E2%80%94%20%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%B4%D0%B0%20%D0%B2%20%D1%81%D1%80%D0%B5%D0%B4%D0%B5%20%D0%98%D0%98-%D0%BF%D0%B5%D0%BD%D1%82%D0%B5%D1%81%D1%82%D0%B5%D1%80%D0%B0%20%D0%B8%20%D0%B8%D0%B7%D0%BE%D0%BB%D1%8F%D1%86%D0%B8%D1%8F%20%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2.md) — как агент отклонил текстовую инструкцию, но остался уязвим при обработке файлов.
 - [Безопасность MCP — права, секреты и подтверждение действий](../AI/MCP/%D0%91%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20MCP%20%E2%80%94%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B0%2C%20%D1%81%D0%B5%D0%BA%D1%80%D0%B5%D1%82%D1%8B%20%D0%B8%20%D0%BF%D0%BE%D0%B4%D1%82%D0%B2%D0%B5%D1%80%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B9.md)
 - OWASP: [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [LLM07:2025 System Prompt Leakage](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/)
 - Simon Willison: [The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) · [The Dual LLM pattern](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/)
