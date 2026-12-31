@@ -506,6 +506,8 @@ virsh migrate --live --persistent --undefinesource web1 qemu+ssh://server2/syste
 # диски на общем хранилище (NFS, Ceph); без него — добавить --copy-storage-all
 ```
 
+Если диски ВМ хранятся на общем NFS-сервере, проверьте его перед миграцией — [NFS2ROOT, CVE-2026-99362](../../Security/Vulns/Linux/CVE/CVE-2026-99362%20%E2%80%94%20NFS2ROOT%2C%20%D1%83%D0%B4%D0%B0%D0%BB%D1%91%D0%BD%D0%BD%D0%BE%D0%B5%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20root%20%D1%87%D0%B5%D1%80%D0%B5%D0%B7%20NFS-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%20%D1%8F%D0%B4%D1%80%D0%B0%20Linux.md). Перезагрузку хранилища согласуйте с обоими гипервизорами.
+
 Процессоры хостов должны быть совместимы (поэтому для кластеров — `host-model` или фиксированная модель, а не `host-passthrough`).
 
 ---
