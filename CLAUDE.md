@@ -83,6 +83,26 @@ tags:
 - **Constructive, no debunking.** No "claim → ❌ verdict" tables and no «проверка — …» / «факты против хайпа» in the H1, the file name or the README bullet. Where a post is wrong or exaggerates, simply write the correct, verified facts (a short «уточнение» is fine). Fact-checking itself stays (clone, API, code); only the presentation changes. Legal and security warnings that matter are not debunking — keep them.
 - **Weak or duplicate material:** if the post is thin or the vault already has a better note, prepare the note but **ask the owner before committing** (and offer to extend the existing note instead).
 
+### Security notes
+
+- **Lead with the subject.** Explain what happened, who is affected and what is at stake. For a tool or guide, start with the problem it solves, who can use it and its limits. Skip everyday analogies and general protocol tutorials. Give technical background only where it explains the risk or a protective measure.
+- **Preserve the source's logic and depth.** When the owner supplies the text, edit it sparingly. Link the original article, verify claims against primary sources and date the check of changing facts such as patch availability. Correct errors and outdated facts in place. Mark substantial additions within the relevant section, e.g. `**Дополнение. Проверка после обновления**`.
+- **Distinguish levels of evidence.** Separate possible impact, results demonstrated by researchers and confirmed exploitation in the wild. Attribute each claim and state what remains unknown.
+
+#### Detailed vulnerability writeups
+
+Use [NFS2ROOT (CVE-2026-99362)](Security/Vulns/Linux/CVE/CVE-2026-99362%20%E2%80%94%20NFS2ROOT%2C%20%D1%83%D0%B4%D0%B0%D0%BB%D1%91%D0%BD%D0%BD%D0%BE%D0%B5%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20root%20%D1%87%D0%B5%D1%80%D0%B5%D0%B7%20NFS-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%20%D1%8F%D0%B4%D1%80%D0%B0%20Linux.md) as the model. The outline is flexible. Merge related sections and omit inapplicable ones. Keep incident reports, tool notes, digests and short advisories in a format suited to the material.
+
+1. **Об уязвимости …** Open with 3–5 short paragraphs covering the disclosure date, name and CVE if assigned, affected component, consequences, access requirements and affected systems. Identify configurations known to be outside the scope. When a CVSS score is available, give its version, score, severity and source.
+2. **Техническая суть и последствия.** Explain the cause, then describe what researchers demonstrated and under which conditions.
+3. **Затронутые системы и условия риска.** Explain how to check the running version, enabled components, configuration and required access. Show how to interpret the results.
+4. **Исправленные версии.** List the first fixed release per affected upstream branch where known. Keep distribution packages, backports and firmware revisions separate.
+5. **Рекомендации по защите.** Give the permanent fix, temporary mitigations and their limits, potential downtime or loss of functionality, and checks that confirm both remediation and normal operation.
+6. **Статус исправлений у поставщиков.** Cite dated vendor advisories or trackers for relevant products and release channels. Flag unconfirmed status explicitly.
+7. **Вывод, связанные заметки и источники.** Close with the priority action, relevant internal links and primary sources.
+
+Include a timeline, detection guidance or the role of AI only when relevant and supported by evidence.
+
 ### Video notes
 
 For notes summarizing a video or talk:
