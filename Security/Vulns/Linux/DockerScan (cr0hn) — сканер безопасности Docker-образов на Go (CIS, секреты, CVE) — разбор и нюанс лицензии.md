@@ -57,6 +57,6 @@ Go-бинарь под **Linux / macOS / Windows / FreeBSD** — ставитс�
 - Репозиторий: [github.com/cr0hn/dockerscan](https://github.com/cr0hn/dockerscan) (⚠️ статус лицензии проверь в `LICENSE`) · автор: [cr0hn.com](https://cr0hn.com)
 - Альтернативы: Trivy · Grype · Docker Scout · Dockle · Hadolint
 - Источник новости: [@open_source_friend](https://t.me/open_source_friend/5761)
-- Связанные: [Atomic Arch — supply-chain атака на AUR (infostealer + eBPF-руткит)](Atomic%20Arch%20%E2%80%94%20supply-chain%20%D0%B0%D1%82%D0%B0%D0%BA%D0%B0%20%D0%BD%D0%B0%20AUR%20%28infostealer%20%2B%20eBPF-%D1%80%D1%83%D1%82%D0%BA%D0%B8%D1%82%29.md)
+- Связанные: [CVE-2026-136270 — glibc в контейнерных образах](CVE/CVE-2026-136270%20%E2%80%94%20glibc%20%D0%B8%20OUTPUT_CHARSET%2C%20%D0%BB%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B8%D0%BB%D0%B5%D0%B3%D0%B8%D0%B9%20%D0%B4%D0%BE%20root.md) · [Atomic Arch — supply-chain атака на AUR (infostealer + eBPF-руткит)](Atomic%20Arch%20%E2%80%94%20supply-chain%20%D0%B0%D1%82%D0%B0%D0%BA%D0%B0%20%D0%BD%D0%B0%20AUR%20%28infostealer%20%2B%20eBPF-%D1%80%D1%83%D1%82%D0%BA%D0%B8%D1%82%29.md)
 
 #Security #Docker #Containers #DevSecOps #Scanner
