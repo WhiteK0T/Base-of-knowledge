@@ -99,6 +99,7 @@ Dot получает релевантные сведения из памяти C
 ## 🔗 Ссылки
 
 - [Запустить Dots](https://chatgpt.com/dots) · [Руководство ChatGPT Learn](https://learn.chatgpt.com/docs/dots) · [Справка по доступу и настройке](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+- [OpenBot](Tooling/OpenBot%20%E2%80%94%20%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B0%D1%8F%20%D1%81%D1%80%D0%B5%D0%B4%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%2C%20AG-UI%20%D0%B8%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8C%20%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B9.md) — как развернуть рабочую среду для агентов у себя, разделить профили браузера и настроить подтверждение действий.
 - [Codex CLI — гайд](Codex/Codex%20CLI%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md) — как самостоятельно продолжить работу с кодом в терминале.
 - [hh-ai-agent](hh-ai-agent%20%28fikstt2%29%20%E2%80%94%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%20%D0%B0%D0%B2%D1%82%D0%BE-%D0%BE%D1%82%D0%BA%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%BD%D0%B0%20HH.ru%20%28Ollama%2BPlaywright%29%20%2B%20%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20%D0%BA%D0%BE%D0%B4%D0%B0.md) — как устроены автоотклики на HH.ru и чем рискует пользователь при автоматической отправке писем.
 
