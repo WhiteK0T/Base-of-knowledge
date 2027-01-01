@@ -104,7 +104,7 @@ tags:
    docker compose exec admin flask mailu admin admin example.com 'ПАРОЛЬ'   # первый администратор
    ```
 3. Войти в панель `https://mail.example.com/admin`, создать домен и ящики.
-4. В панели на странице домена сгенерировать ключ **DKIM** и взять готовые DNS-записи: **MX, SPF, DKIM, DMARC**, при желании TLSA (DANE), autoconfig и MTA-STS. Добавить их у DNS-провайдера, у хостера — **PTR** на имя сервера.
+4. В панели на странице домена сгенерировать ключ **DKIM** и взять готовые DNS-записи: **MX, SPF, DKIM, DMARC**, при желании TLSA (DANE), autoconfig и MTA-STS. Добавить их у DNS-провайдера, у хостера — **PTR** на имя сервера. Через [dnsglobe](../dnsglobe%20%E2%80%94%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20DNS-%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B5%D0%B9%20%D0%B2%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B5.md) можно сравнить MX и TXT на нескольких публичных резолверах.
 5. Проверить доставку, например, через [mail-tester.com](https://www.mail-tester.com/).
 
 ### Обновление
