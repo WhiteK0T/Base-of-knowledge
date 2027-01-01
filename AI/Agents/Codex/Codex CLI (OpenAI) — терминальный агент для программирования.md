@@ -15,75 +15,96 @@ tags:
   - https://learn.chatgpt.com/docs/config-file/config-reference
   - https://learn.chatgpt.com/docs/non-interactive-mode
   - https://learn.chatgpt.com/docs/pricing
+  - https://github.com/openai/codex/releases/tag/rust-v0.180.0
+  - https://learn.chatgpt.com/docs/changelog
+  - https://developers.openai.com/api/docs/guides/model-selection
+  - https://learn.chatgpt.com/docs/agent-configuration/speed
+  - https://learn.chatgpt.com/docs/auth
+  - https://learn.chatgpt.com/docs/build-skills
+  - https://learn.chatgpt.com/docs/customization/memories
+  - https://learn.chatgpt.com/docs/long-running-work
+  - https://learn.chatgpt.com/docs/hooks
+  - https://learn.chatgpt.com/docs/agent-configuration/subagents
+  - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/mod.rs
+  - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/managed_config_tests.rs
+  - https://archlinux.org/packages/extra/x86_64/openai-codex/
+  - https://gpo.zugaina.org/dev-util/codex-bin
+  - https://gpo.zugaina.org/dev-util/codex
+  - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/config.schema.json
+  - https://learn.chatgpt.com/docs/sandboxing
 ---
 
 # 🤖 Codex CLI (OpenAI) — терминальный агент для программирования
 
-**Codex CLI** — открытый агент для программирования от OpenAI, который работает в терминале на вашей машине. Он читает репозиторий, правит файлы, запускает команды и тесты и ведёт задачу по шагам. Команды выполняются в песочнице ОС, а одобрения настраиваются отдельно.
+**Codex CLI** — терминальный агент OpenAI для работы с кодом. В локальном режиме он читает репозиторий, редактирует файлы и запускает команды на вашей машине. При использовании моделей OpenAI запросы и нужный для задачи контекст обрабатываются на стороне сервиса. Границы доступа к файлам, сеть для команд и порядок одобрений настраиваются отдельно.
 
-CLI написан на Rust и распространяется под Apache-2.0. Работает с моделями GPT-6, а войти можно через подписку ChatGPT или по API-ключу.
+CLI написан на Rust и распространяется под Apache-2.0. Войти можно через ChatGPT или по API-ключу.
 
-Сверено 27.10.2026 по репозиторию [openai/codex](https://github.com/openai/codex) (релиз `rust-v0.164.0` от 23.10.2026) и документации на learn.chatgpt.com. Старые ссылки `developers.openai.com/codex/...` ведут туда же. Флаги и клавиши сверены по исходникам `codex-rs`.
+Проверено **2 января 2027 года** по [релизу 0.180.0](https://github.com/openai/codex/releases/tag/rust-v0.180.0) от 23 декабря 2026 года, [журналу изменений OpenAI](https://learn.chatgpt.com/docs/changelog) и справке этой версии на Linux. На тот же релиз указывает метка `latest` у `@openai/codex` в npm.
 
 > [!info] Коротко
-> | | |
+>
+> | Параметр | Значение |
 > | :--- | :--- |
-> | Репозиторий | [openai/codex](https://github.com/openai/codex) — ★131k, **Apache-2.0**, Rust (`codex-rs`) |
-> | Версия | **0.164.0** (23.10.2026); в npm уже есть альфы 0.166 |
-> | Платформы | macOS 12+, Linux x86_64/arm64, Windows (нативно в PowerShell или через WSL2) |
-> | Требования | ОЗУ от 4 ГБ (рекомендуется 8), Git 2.23+ по желанию; на Linux — `bubblewrap` для песочницы |
-> | Вход | аккаунт ChatGPT (Plus, Pro, Business, Edu, Enterprise; Free и Go — ограниченно) или API-ключ |
-> | Модели | GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna; локальные — через Ollama и LM Studio |
+> | Репозиторий | [openai/codex](https://github.com/openai/codex) |
+> | Версия | **0.180.0**. Локальную версию покажет `codex --version` |
+> | Платформы | macOS, Linux x86-64 и ARM64, Windows (PowerShell или WSL2) |
+> | Песочница Linux | `bubblewrap` и seccomp. Для изоляции нужны разрешённые ядром пространства имён |
+> | Вход | ChatGPT с доступом к CLI или API-ключ с отдельной оплатой |
+> | Модели | GPT-6.2 Sol, GPT-6.3 Astra и другие доступные в `/model`. Локальные провайдеры — Ollama и LM Studio |
 > | Конфиг | `~/.codex/config.toml`, инструкции — `AGENTS.md` |
 
 Как работать с Codex изо дня в день — в [гайде](Codex%20CLI%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md), быстрый справочник с постером для второго монитора — в [шпаргалке](Codex%20CLI%20%E2%80%94%20%D1%88%D0%BF%D0%B0%D1%80%D0%B3%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.md).
 
 ## 🧭 Где CLI в семействе Codex
 
-Под именем Codex у OpenAI несколько продуктов, и у них общие вход, конфиг и история:
+Выбор интерфейса и места выполнения задачи влияет на то, какие файлы, инструменты и учётные данные увидит агент.
 
 | Продукт | Что это | Как открыть из CLI |
 | :--- | :--- | :--- |
 | **Codex CLI** | агент в терминале (эта заметка) | `codex` |
-| **IDE-расширение** | то же в VS Code, Cursor, Windsurf; делит с CLI `~/.codex` | `/ide` подтягивает открытые файлы и выделение |
-| **Десктоп-приложение ChatGPT** | Codex и ChatGPT Work в одном окне (macOS, Windows) | `codex app`, в сессии — `/app` |
-| **Codex Cloud** | задачи в облачных контейнерах OpenAI, ревью PR на GitHub | `codex cloud`, `codex apply` |
+| **Расширение для IDE** | Делит с CLI настройки Codex на том же компьютере | `/ide` добавляет в контекст открытые файлы и выделение из подключённого редактора |
+| **Десктоп-приложение ChatGPT** | Рабочая среда с графическим интерфейсом для macOS и Windows | `codex app`, в поддерживаемой сессии — `/app` |
+| **Codex Cloud** | Задачи в облачном окружении. Для старта нужен доступ к нему | `codex --cloud` или `codex exec --cloud`. Сохранённое окружение выбирает `--env <ID>` |
 
-## 💻 Установка
+В версии 0.180.0 облачный запуск задаётся флагом `--cloud`. Старых подкоманд `codex cloud` и `codex apply` в CLI этой версии нет. Перед запуском сверьте справку именно для выбранного режима — `codex --help` и `codex exec --help` различаются.
 
-Официальный путь — установщик или npm-пакет. В дистрибутивах есть и нативные пакеты:
+## 💻 Установка и обновление
+
+Выберите один способ установки. Обновляйте CLI тем же способом, чтобы разные копии в `PATH` не перекрывали друг друга.
 
 | Система | Как поставить |
 | :--- | :--- |
-| **Gentoo** (основная) | В основном дереве нет, есть в оверлее `gentoo-zh`: `dev-util/codex-bin` (готовый бинарник) или `dev-util/codex` (сборка из исходников), оба `~amd64 ~arm64`, тянут `sys-apps/bubblewrap`. Либо npm: `emerge --ask net-libs/nodejs`, затем `npm i -g @openai/codex` |
-| **Debian / Ubuntu** | `sudo apt install bubblewrap`, затем официальный установщик `curl -fsSL https://chatgpt.com/codex/install.sh \| sh` или `npm i -g @openai/codex` (Node 16+) |
-| **Arch** | `sudo pacman -S openai-codex bubblewrap` — пакет в `extra`, версия 0.164.0; в AUR есть ещё `openai-codex-bin` |
-| **Entware / RT-AX56U** | ❌ сборок под armv7 нет (только x86_64 и aarch64), а минимум ОЗУ — 4 ГБ. Запускать на ПК или VPS |
+| **Gentoo** | В оверлее `gentoo-zh` есть [dev-util/codex-bin](https://gpo.zugaina.org/dev-util/codex-bin) и [dev-util/codex](https://gpo.zugaina.org/dev-util/codex) версии 0.180.0 под `~amd64` и `~arm64`. Первый пакет ставит готовую сборку, второй собирается из исходников |
+| **Debian / Ubuntu** | Установить `bubblewrap` через APT. Для CLI использовать [официальный установщик](https://learn.chatgpt.com/docs/codex/cli) или `npm i -g @openai/codex` с поддерживаемой версией Node.js |
+| **Arch Linux** | В `extra` есть [openai-codex](https://archlinux.org/packages/extra/x86_64/openai-codex/) 0.180.0, `bubblewrap` входит в зависимости. Установка — `sudo pacman -S openai-codex`. Пакет `openai-codex-bin` в AUR поддерживается отдельно |
+| **Entware** | В индексах `armv7sf` и `aarch64` пакет Codex CLI не найден. Для ARMv7 готовой сборки в релизе нет. Практичнее работать с копией проекта на ПК или сервере |
+| **macOS / Windows** | [Инструкции OpenAI](https://learn.chatgpt.com/docs/codex/cli) для своей ОС. В macOS доступен Homebrew Cask `codex`. Для Linux-окружения на Windows используйте WSL2 |
 
-<details><summary>Gentoo: оверлей gentoo-zh и ключевые слова</summary>
+<details><summary>Gentoo · установка готовой сборки через Portage</summary>
+
+Выполняйте с правами администратора. Если оверлей уже подключён, достаточно синхронизировать его. Сначала посмотрите план установки.
 
 ```bash
-# один раз: подключить оверлей (eselect-repository)
 eselect repository enable gentoo-zh
 emaint sync -r gentoo-zh
+emerge --pretend --verbose dev-util/codex-bin::gentoo-zh
+```
 
-echo "dev-util/codex-bin ~amd64" >> /etc/portage/package.accept_keywords/codex
-emerge --ask dev-util/codex-bin
+Если Portage укажет на нестабильное ключевое слово, разрешите его адресно для `dev-util/codex-bin::gentoo-zh` в `/etc/portage/package.accept_keywords/`. Выберите `~amd64` или `~arm64` под свою архитектуру.
 
+```bash
+emerge --ask dev-util/codex-bin::gentoo-zh
 codex --version
 ```
 
 </details>
 
-Обновление:
-- установщиком — запустить ту же команду ещё раз;
-- через npm — `npm i -g @openai/codex`;
-- самообновление — `codex update`, если установка его поддерживает;
-- в дистрибутиве — пакетным менеджером.
+Для поддерживаемых установок доступна команда `codex update`. Если CLI установлен через npm, повторите `npm i -g @openai/codex`. Пакеты Portage, pacman и Homebrew обновляйте через свой менеджер пакетов.
 
-Шелл-автодополнение: `eval "$(codex completion bash)"` (есть `zsh`, `fish`, `powershell`).
+Автодополнение для Bash подключается через `eval "$(codex completion bash)"`. Встроенный генератор поддерживает также Zsh, Fish, PowerShell и Elvish.
 
-**Песочница на Linux.** Codex берёт первый `bwrap` из `PATH`. Если его нет, используется встроенный помощник, которому нужны непривилегированные user namespaces, а при старте выводится предупреждение. На Ubuntu 24.04 может понадобиться AppArmor-профиль `bwrap-userns-restrict` из пакета `apparmor-profiles`; на 25.04 он уже в комплекте. В Docker-контейнере песочница может не работать, если хост запрещает namespaces или seccomp.
+**Песочница на Linux.** Установите системный `bubblewrap`. При ошибке создания пространства имён проверьте ограничения ядра и контейнера. На Ubuntu 24.04 может потребоваться профиль AppArmor для `bwrap`. Подробности и диагностика — в [руководстве по песочнице](https://learn.chatgpt.com/docs/sandboxing).
 
 ## 🔑 Вход и тарифы
 
@@ -95,78 +116,82 @@ codex --version
 | API-ключ | `printenv OPENAI_API_KEY \| codex login --with-api-key` | CI и скрипты; оплата по тарифам API |
 | Проверка | `codex login status` (код `0` — вход есть), `codex logout` | |
 
-Учётные данные хранятся в `~/.codex/auth.json` или в системном хранилище ключей. Управляет этим ключ `cli_auth_credentials_store`: `file`, `keyring`, `auto` или `ephemeral`. **`auth.json` — это пароль**: его нельзя коммитить и пересылать.
+[Способы входа](https://learn.chatgpt.com/docs/auth) зависят от политики рабочего пространства. Параметр `cli_auth_credentials_store` выбирает хранилище — файл `~/.codex/auth.json`, системную связку ключей, автоматический выбор или память процесса (`file`, `keyring`, `auto`, `ephemeral`). **Не пересылайте и не коммитьте `auth.json`.**
 
-**Что даёт подписка ChatGPT** (OpenAI публикует оценки лимитов, а не жёсткие квоты):
+**Подписка ChatGPT.** Цены приведены в долларах США за месяц по [тарифам OpenAI](https://learn.chatgpt.com/docs/pricing) на 02.01.2027. Доступ к функциям зависит от плана, рабочего пространства и этапа развёртывания.
 
-| План | Цена | Codex |
+| План | Цена | Доступ |
 | :--- | :--- | :--- |
-| Free / Go | $0 / $8 | лёгкие задачи на GPT-6 Luna, в десктоп-приложении, раскатывается постепенно |
-| Plus | $20 | веб, CLI, IDE, iOS; за 5 часов примерно 15–160 сообщений GPT-6.1 Sol, 35–285 Terra, 5–45 Astra, 350–3000 Luna |
-| Pro | $100 / $200 / $500 | всё из Plus с бо́льшими лимитами, сейчас без пятичасового окна; Ultrafast — на плане за $500 |
-| Business | $20 за место (годовая оплата) или $25 помесячно | лимиты как у Plus на место, можно докупать кредиты |
-| Enterprise / Edu | по договору | гибкие кредиты, политики администратора |
+| Free / Go | $0 / $8 | Описан постепенный доступ к GPT-6 Luna в настольном приложении. По этому пункту нельзя судить о наличии CLI |
+| Plus | $20 | CLI, IDE и облачные функции. Для локальных сообщений опубликованы ориентиры за пять часов |
+| Pro | $100 / $200 / $500 | Повышенные лимиты. На дату проверки пятичасового ограничения нет, возможны недельные лимиты |
+| Business | $20 за место при оплате за год или $25 помесячно | Для стандартных мест ориентиры по локальным сообщениям совпадают с Plus |
+| Enterprise / Edu | По договору | Модель оплаты и доступные функции определяет организация |
 
-Режим **Fast** расходует лимит в 2,5 раза быстрее, **Ultrafast** — в 8 раз.
+Для **Plus и Standard Business** OpenAI оценивает объём за пять часов в 17–180 локальных сообщений на GPT-6.2 Sol, 18–150 на GPT-6.3 Astra и 350–3000 на GPT-6 Luna. Размер репозитория, история, вызовы инструментов и длительность работы меняют расход. Локальные и облачные задачи используют общий лимит. Остаток и время сброса смотрите в `/status`, статистику — в `/usage`.
 
-С API-ключом действует обычный прайс API. Облачные функции при этом недоступны: Codex Cloud, ревью PR на GitHub, интеграция со Slack.
+[Скорость ответа](https://learn.chatgpt.com/docs/agent-configuration/speed) и глубина рассуждения настраиваются отдельно. Для включённого в подписку объёма **Fast** расходует лимит относительно Standard в 2 раза быстрее на GPT-6.3 Astra и GPT-6.2 Sol, в 2,5 раза на GPT-6.1 Terra и GPT-6 Luna. Для **Ultrafast** на GPT-6.2 Sol множитель равен 6. У купленных кредитов свои ставки. Команды `/fast` и `/ultrafast` появляются при поддержке выбранной моделью и планом. Повтор активной команды возвращает Standard.
+
+**API-ключ** оплачивается по тарифам API. Он не даёт доступа к Codex Cloud, автоматическому ревью PR на GitHub или интеграции со Slack.
 
 ## 🧠 Модели и reasoning
 
 | Модель | Для чего |
 | :--- | :--- |
-| `gpt-6-astra` | самая сильная: сложная работа с кодом, приложениями и исследованиями |
-| `gpt-6.1-sol` | почти уровень Astra дешевле; основная на платных планах, хороша для долгих задач |
-| `gpt-6.1-terra` | быстрая и экономная: тексты, картинки, computer use (нужен CLI 0.159+) |
-| `gpt-6-luna` | узкие повторяющиеся задачи, большие объёмы |
+| `gpt-6.2-sol` | [Отправная точка](https://developers.openai.com/api/docs/guides/model-selection) для повседневных задач в Codex — от изменения функции до прогона тестов |
+| `gpt-6.3-astra` | Сложные проекты, поиск причины ошибки между сервисами, длительные задачи с несколькими итерациями |
+| `gpt-6.1-terra` | Задачи с визуальным контекстом, например работа с интерфейсом |
+| `gpt-6-luna` | Небольшие повторяющиеся задачи и автоматизация |
 
-Как управлять моделью:
-- **выбор:** `codex -m gpt-6.1-sol`, в сессии — `/model`, в конфиге — `model = "..."`. Список, который видит ваш аккаунт, — `codex debug models`;
-- **reasoning:** `model_reasoning_effort` — `low`, `medium`, `high`, `xhigh`, `max`, `ultra` (набор зависит от модели). В TUI уровень меняют `Shift+↑`/`Shift+↓` или `Alt+.`/`Alt+,`;
-- **отдельно для планирования:** `plan_mode_reasoning_effort` действует только в plan-режиме;
-- **Ultra** — не просто уровень: Codex раскладывает задачу на субагентов;
-- **Fast:** `/fast` переключает быстрый тариф модели, если модель его предлагает.
+Проверьте доступность в `/model`. При запуске модель можно указать через `codex -m gpt-6.2-sol`. Команда `codex debug models` выводит каталог в JSON, а `--bundled` показывает только данные из поставки без обновления. Наличие модели во встроенном каталоге не гарантирует доступ к ней.
 
-Локальные модели подключаются флагом `--oss` (`--local-provider ollama|lmstudio`). Свой провайдер описывается в `[model_providers.<id>]`. Ограничение: Codex говорит только по протоколу **Responses API** (`wire_api = "responses"` — единственное значение), так что шлюз с одним Chat Completions напрямую не подойдёт.
+- **Глубина рассуждения.** В чате — `/model --reasoning=high` или `Shift+↑` и `Shift+↓`. В конфиге — `model_reasoning_effort`, для планирования отдельно — `plan_mode_reasoning_effort`. В `codex exec` и `codex review` есть `--effort high`.
+- **Ultra** позволяет Codex самостоятельно подключать субагентов, когда работу можно распараллелить. Доступные уровни зависят от модели.
+- **Persistent** позволяет продолжать длительную задачу без нового сообщения после каждого этапа. В CLI на поддерживаемой модели переключается через `/persistent`. Оговорите критерий завершения и бюджет времени. [Длительные задачи](https://learn.chatgpt.com/docs/long-running-work) могут заметно увеличить расход.
 
-> [!warning] Мониторинг безопасности у GPT-6 Astra
-> Codex асинхронно следит за поведением модели и может остановить задачу, если заметит небезопасные действия. В CLI такая задача завершается, продолжить её нельзя. Мониторинг не заменяет песочницу и проверку результата.
+Локальные модели подключаются флагом `--oss`. Провайдера можно выбрать через `--local-provider ollama` или `--local-provider lmstudio`. Собственный шлюз описывается в `[model_providers.<id>]`. В этой версии единственный вариант `wire_api` — `"responses"`. Убедитесь, что шлюз принимает запросы на `/v1/responses`.
+
+> **Мониторинг безопасности.** Для GPT-6 Astra [документация OpenAI](https://learn.chatgpt.com/docs/agent-approvals-security#safety-monitoring-and-paused-tasks) отдельно описывает фоновую оценку поведения модели. Если она останавливает задачу в CLI, продолжить её из этого интерфейса нельзя. Автоматическое ревью разрешений ниже рассматривает отдельные действия до их выполнения.
 
 ## 🛡️ Песочница и одобрения
 
-Безопасность держится на двух независимых настройках.
+При выборе прав учитывайте ограничения песочницы, условия запроса дополнительных прав и того, кто рассмотрит запрос.
 
 **Песочница** (`--sandbox`, `-s`, `sandbox_mode`) — что команды могут технически:
 
 | Режим | Что можно |
 | :--- | :--- |
-| `read-only` | только чтение |
-| `workspace-write` | запись в рабочий каталог и временные каталоги; **сеть выключена** |
+| `read-only` | чтение без записи по умолчанию |
+| `workspace-write` | запись в рабочую область и временные каталоги. Сеть для команд по умолчанию выключена |
 | `danger-full-access` | всё, без песочницы |
 
-**Одобрения** (`--ask-for-approval`, `-a`, `approval_policy`) — когда Codex спрашивает:
-- `on-request` — модель сама решает, когда спросить: выход за песочницу, сеть, запись вне рабочего каталога;
-- `never` — не спрашивать; ошибки сразу возвращаются модели;
+**Политика одобрений** (`--ask-for-approval`, `-a`, `approval_policy`) определяет, в каких случаях запрашивается дополнительное разрешение.
+- `on-request` — агент может запросить разрешение, например для записи вне рабочего каталога или доступа к сети.
+- `never` — запросов нет. Команда, которой не хватает прав, получает ошибку. Ограничения песочницы сохраняются.
 - `{ granular = { ... } }` — выборочно по категориям запросов.
 
-Режим `untrusted` убран — с ним Codex может не запуститься. Флага `--full-auto` тоже больше нет.
+**Кто рассматривает запрос.** С версии 0.180.0 при `workspace-write` и интерактивной политике в подходящих сессиях OpenAI по умолчанию действует автоматическое ревью. Оно зависит от провайдера, адреса API и доступности функции. Явный выбор и ограничения организации сохраняются. См. [логику выбора](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/mod.rs#L4774-L4806) и [тесты релиза](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/managed_config_tests.rs#L1159-L1208).
 
-**Готовые сочетания** — переключаются командой `/permissions`:
+Чтобы рассматривать запросы лично, задайте `approvals_reviewer = "user"` вместе с `approval_policy = "on-request"`. В текущем чате это можно сделать командой `/permissions :workspace --approval-policy=on-request --reviewer=user`. Для автоматической проверки используется `auto_review`. Сверяйте результат в `/status`.
 
-| Пресет | Флаги | Что получается |
+**Варианты для разных задач**
+
+| Задача | Параметры | Результат |
 | :--- | :--- | :--- |
-| **Auto** (по умолчанию в git-репозитории) | `--sandbox workspace-write -a on-request` | читает, правит и запускает в рабочем каталоге; за его пределами и для сети — спрашивает |
-| **Read Only** (по умолчанию вне git) | `--sandbox read-only -a on-request` | только смотреть и планировать |
-| **Approve for me** | `--approve-for-me` | как Auto, но запросы сначала оценивает агент-ревьюер (`approvals_reviewer = "auto_review"`): опасное отклоняет, отказ можно перезапустить через `/approve` |
-| **CI, только чтение** | `--sandbox read-only -a never` | ничего не спрашивает и ничего не меняет |
-| **Полный доступ** | `--dangerously-bypass-approvals-and-sandbox` (`--yolo`) | ни песочницы, ни вопросов — только в одноразовой ВМ или контейнере |
+| **Работа в проекте** | `-s workspace-write -a on-request` | Чтение, правки и запуск команд в рабочей области. Кто рассматривает запросы, зависит от `approvals_reviewer` |
+| **Read Only** | `-s read-only -a on-request` | Изменения потребуют отдельного разрешения |
+| **Approve for me** | `--approve-for-me` | `workspace-write` и автоматическое ревью подходящих запросов. В TUI этот флаг задаётся отдельно от `-s` и `-a` |
+| **CI, только чтение** | `codex -a never exec -s read-only` | Запись из песочницы запрещена, вопросов об эскалации нет |
+| **Full Access** | `--dangerously-bypass-approvals-and-sandbox` (`--yolo`) | Отключает обе защиты. Допустимо лишь во внешней изолированной среде без секретов |
+
+Если автоматический ревьюер отказал, изучите причину и команду. `/approve` позволяет вручную разрешить одну повторную попытку. Старый флаг `--full-auto` и значение `approval_policy = "untrusted"` больше не поддерживаются. Доверие к проекту задаётся отдельно.
 
 Ещё несколько правил песочницы:
-- **Защищённые пути.** Даже в `workspace-write` каталоги `.git`, `.agents`, `.codex` и `.aws` внутри рабочего каталога доступны только на чтение.
+- **Защищённые пути.** В стандартном режиме `workspace-write` служебный путь `.git` и существующие каталоги `.agents`, `.codex` и `.aws` в корне доступной для записи области защищены от записи. Поэтому агент может исправить файл и отдельно запросить право обновить индекс Git.
 - **Дополнительные каталоги** — `--add-dir DIR`. Это безопаснее, чем сразу открывать `danger-full-access`.
-- **Сеть** в `workspace-write` включается так: `[sandbox_workspace_write] network_access = true`. Ограничить направления можно экспериментальной функцией `network_proxy` со списком доменов (allowlist).
+- **Сеть** для команд в `workspace-write` включает параметр `sandbox_workspace_write.network_access = true` в начале `config.toml`, до первой секции. Ограничить направления можно экспериментальной функцией `network_proxy` со списком разрешённых доменов.
 - **Реализация по ОС:** Seatbelt на macOS, `bwrap` + seccomp на Linux, MXC или restricted token на Windows. Проверить, как команда поведёт себя в песочнице, — `codex sandbox linux <команда>`.
-- **Правила** (`~/.codex/rules/*.rules`, экспериментально) решают, какие команды можно запускать вне песочницы. Например, `prefix_rule(pattern=["gh","pr","view"], decision="prompt")`. Когда вы разрешаете команду в TUI, правило дописывается в `~/.codex/rules/default.rules`. Проверить правило заранее — `codex execpolicy check`.
+- **Правила** (`~/.codex/rules/*.rules`, экспериментально) задают политику запуска команд за пределами песочницы. В диалоге одобрения можно сохранить правило для будущих вызовов. Проверка — `codex execpolicy check --rules <файл> -- <команда>`.
 
 ## 📝 AGENTS.md, конфиг и память
 
@@ -175,10 +200,10 @@ codex --version
 2. затем по пути от корня репозитория до текущего каталога: в каждом каталоге `AGENTS.override.md` или `AGENTS.md`;
 3. файлы склеиваются сверху вниз, ближние к рабочему каталогу идут последними и потому важнее.
 
-Лимит на всё — `project_doc_max_bytes` (32 КиБ по умолчанию). `/init` создаёт заготовку. Если в проекте уже есть `CLAUDE.md`, можно не дублировать его: `project_doc_fallback_filenames = ["CLAUDE.md"]` — Codex прочитает его там, где нет `AGENTS.md`.
+Лимит на инструкции проекта — `project_doc_max_bytes` (32 КиБ по умолчанию). `/init` создаёт заготовку. Если правила уже лежат в `CLAUDE.md`, укажите `project_doc_fallback_filenames = ["CLAUDE.md"]`. Резервный файл используется в тех каталогах, где нет непустых `AGENTS.override.md` и `AGENTS.md`.
 
 **Конфиг** (`config.toml`), по убыванию приоритета:
-1. флаги и `-c ключ=значение`;
+1. Флаги CLI и переопределения `-c` / `--config` (в 0.180.0 универсальный `-c` помечен устаревшим, по возможности используйте отдельные флаги).
 2. `.codex/config.toml` проекта — только для доверенных проектов;
 3. профиль `--profile name` — файл `~/.codex/name.config.toml`;
 4. `~/.codex/config.toml`;
@@ -186,14 +211,15 @@ codex --version
 6. `/etc/codex/config.toml`;
 7. встроенные значения.
 
-Флаг `--strict-config` падает на неизвестных ключах. `/debug-config` показывает, какой слой что задал.
+Политики из `requirements.toml` ограничивают допустимые значения на всех уровнях. Для недоверенного репозитория Codex пропускает проектные настройки, правила и хуки. Для `codex exec` флаг `--strict-config` помогает выявить неизвестные ключи. Команда `codex mcp` этот флаг не принимает. Команда `/debug-config` показывает источники настроек, `/config` открывает параметры терминала.
 
 <details><summary>Пример ~/.codex/config.toml</summary>
 
 ```toml
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 approval_policy = "on-request"
+approvals_reviewer = "user"                   # подтверждать запросы лично
 sandbox_mode = "workspace-write"
 web_search = "cached"                         # cached | indexed | live | disabled
 project_doc_fallback_filenames = ["CLAUDE.md"]
@@ -205,21 +231,21 @@ network_access = false
 vim_mode_default = false
 status_line = ["model-with-reasoning", "context-remaining", "git-branch"]
 
-[mcp_servers.docs]                            # то же делает: codex mcp add docs -- npx -y …
-command = "npx"
-args = ["-y", "@modelcontextprotocol/server-filesystem", "/home/me/docs"]
+[mcp_servers.docs]
+url = "https://developers.openai.com/mcp"
+enabled = false                              # подключить при необходимости
 
 [features]
-memories = true                               # экспериментально, по умолчанию выключено
+memories = false                             # включайте осознанно
 ```
 
 </details>
 
-Состав `status_line` удобнее собрать через `/statusline`: команда сама запишет его в конфиг.
+Конфигурация рассчитана на личное одобрение запросов. Пример MCP-сервера документации отключён. Включайте только проверенные подключения. Состав `status_line` удобно подобрать через `/statusline`.
 
-**Веб-поиск** по умолчанию включён в режиме `cached` — ответы берутся из индекса OpenAI, а не из живой сети. `--search` или `web_search = "live"` дают свежие страницы. Помните, что веб — путь для prompt injection.
+**Веб-поиск** в локальном режиме по умолчанию использует индекс OpenAI (`cached`). Для свежих результатов есть `--search` или `web_search = "live"`. Доступ к встроенному поиску и выход в сеть из команд песочницы регулируются отдельно. Содержимое веб-страниц может включать ненадёжные инструкции.
 
-**Память** (`features.memories`, экспериментально) — локальное хранилище фактов из прошлых сессий; управляется командой `/memories`. Обязательные правила всё равно держите в `AGENTS.md`.
+**[Локальная память](https://learn.chatgpt.com/docs/customization/memories)** помогает использовать сведения из прошлых сессий на том же компьютере. Доступность задаёт `features.memories`. В `/memories` отдельно регулируются чтение и пополнение. Для нового локального запуска `codex exec --no-read-memories` отключает чтение. Обязательные правила проекта храните в `AGENTS.md`.
 
 ## 🧩 Skills, плагины, MCP, хуки, субагенты
 
@@ -228,21 +254,21 @@ memories = true                               # экспериментально
   - `~/.agents/skills` — личные;
   - `/etc/codex/skills` — общие для машины.
 
-  Вызов — `$имя-скилла` в промпте или `/skills`. Встроенные помощники — `$skill-creator` и `$skill-installer`. Custom prompts устарели, их заменили скиллы.
+  Вызов — `$имя-скилла` в промпте или `/skills`. С версии 0.176.0 в [начальном списке навыков](https://learn.chatgpt.com/docs/build-skills) по умолчанию передаются имена и пути. Поле `description` остаётся обязательным. Для предсказуемого выбора дайте навыку понятное имя или вызовите его явно. Встроенные помощники — `$skill-creator` и `$skill-installer`.
 - **Плагины** — пакеты скиллов, приложений и MCP из маркетплейсов: `codex plugin add <плагин>@<маркетплейс>`, `codex plugin list`, в сессии — `/plugins`.
 - **MCP:**
   - локальный stdio-сервер — `codex mcp add <имя> -- <команда> [аргументы]`;
   - HTTP-сервер — `codex mcp add <имя> --url <URL>` (`--bearer-token-env-var`, `codex mcp login` для OAuth);
   - в сессии — `/mcp` (с `verbose` — подробности).
 
-  Сам Codex MCP-сервером больше не бывает: `codex mcp-server` удалён, вместо него — `codex app-server`.
-- **Хуки** — `~/.codex/hooks.json` или `.codex/hooks.json`, либо `[hooks]` в конфиге. События:
-  - `SessionStart`, `SubagentStart`;
-  - `UserPromptSubmit`, `PreToolUse`, `PermissionRequest`, `PostToolUse`;
-  - `PreCompact`, `PostCompact`, `SubagentStop`, `Stop`.
+  Команда `codex mcp` управляет подключениями. В 0.180.0 CLI и `codex exec` показывают прогресс длительных задач совместимых серверов MCP. `codex app-server` использует собственный протокол и не подменяет MCP-сервер. См. [настройку MCP для Claude Code и Codex CLI](../../MCP/MCP%20%E2%80%94%20%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0%20Claude%20Code%20%D0%B8%20Codex%20CLI.md).
+- **[Хуки](https://learn.chatgpt.com/docs/hooks)** задаются в `~/.codex/hooks.json`, `.codex/hooks.json` или `[hooks]` в конфиге. Их можно привязать к событиям жизненного цикла.
+  - `SessionStart`, `SubagentStart`.
+  - `UserPromptSubmit`, `PreToolUse`, `PermissionRequest`, `PostToolUse`.
+  - `PreCompact`, `PostCompact`, `SubagentStop`, `Stop` и `Interrupt`. Последний срабатывает при прерывании активного хода основного агента.
 
-  Новый или изменённый хук не запустится, пока вы не доверите ему в `/hooks`: доверие привязано к хешу определения.
-- **Субагенты.** Встроенные — `default`, `worker` (реализация) и `explorer` (чтение кода). Свои описываются TOML-файлами в `~/.codex/agents/` или `.codex/agents/` с полями `name`, `description` и `developer_instructions`. Codex запускает субагентов по прямой просьбе или по инструкции в проекте или скилле; `/subagents` переключает между их потоками.
+  Подтвердите доверие к новому или изменённому хуку в `/hooks`. Codex запоминает хеш определения, поэтому после правки потребуется повторное подтверждение.
+- **[Субагенты](https://learn.chatgpt.com/docs/agent-configuration/subagents)**. Встроенные — `default`, `worker` (реализация) и `explorer` (чтение кода). Свои описываются TOML-файлами в `~/.codex/agents/` или `.codex/agents/` с полями `name`, `description` и `developer_instructions`. Параллельные проверки можно запросить явно. Команда `/subagents` переключает между потоками.
 
 ## 🔁 Сессии и параллельная работа
 
@@ -253,13 +279,13 @@ memories = true                               # экспериментально
 
 Внутри сессии:
 - `/fork` — копия текущего диалога;
-- `/side` (`/btw`) — эфемерная побочная беседа;
+- `/side` (`/btw`) — отдельный чат для уточняющего вопроса.
 - `Esc Esc` на пустой строке — отредактировать прошлое сообщение и ответвиться от него.
 
 Пока Codex работает:
 - `Enter` добавляет указание в текущий ход;
 - `Tab` ставит сообщение или команду в очередь на следующий ход;
-- `/goal <цель>` задаёт цель, к которой Codex идёт ход за ходом.
+- `/new`, `/resume <имя или ID>` и `/config` доступны во время выполнения задачи.
 
 Параллельная работа:
 - `--worktree` и `/worktree` создают управляемый git worktree, чтобы чаты не мешали друг другу;
@@ -268,23 +294,36 @@ memories = true                               # экспериментально
 
 ## ⚙️ Автоматизация: `codex exec`
 
-`codex exec` (короткая форма — `codex e`) запускает задачу без интерфейса:
-- **вывод:** прогресс идёт в stderr, в stdout — только финальный ответ, поэтому результат удобно перенаправлять;
-- **права:** по умолчанию песочница **read-only**. Права выдаются явно: `--sandbox workspace-write`, при необходимости `--add-dir`;
-- **stdin:** если передан и промпт-аргумент, и данные в stdin, то промпт — это инструкция, а stdin — контекст: `git diff | codex exec "..."`;
-- **JSON:** `--json` превращает stdout в поток событий JSONL (`thread.started`, `turn.completed` с расходом токенов, `item.*` с командами и правками);
-- **результат в файл:** `-o файл` сохраняет финальное сообщение, `--output-schema schema.json` требует ответ строго по JSON Schema;
-- **без следов:** `--ephemeral` не пишет сессию на диск, `--ignore-user-config` не читает `config.toml`, `--ignore-rules` — `.rules`;
-- **вне репозитория:** нужен `--skip-git-repo-check`;
-- **продолжение:** `codex exec resume --last "дальше"` или по ID; `codex exec fork <ID>`.
+`codex exec` (короткая форма — `codex e`) запускает задачу без интерактивной панели.
 
-Ревью кода без интерфейса: `codex review --uncommitted`, `--base main` или `--commit <sha>`. Модель для ревью задаётся ключом `review_model`.
+- **Вывод.** По умолчанию прогресс идёт в stderr, а финальный ответ — в stdout.
+- **Права.** По умолчанию для выполнения задачи доступно только чтение. Чтобы разрешить запись в проект, укажите `--sandbox workspace-write`. Дополнительные каталоги задаются через `--add-dir`.
+- **Входные данные.** В команде `git diff | codex exec "Проверь изменения"` текст в кавычках задаёт инструкцию, а дифф из stdin служит контекстом.
+- **События.** Флаг `--json` выводит в stdout поток JSONL. Начало сессии отмечено событием `thread.started`, команды и правки — `item.*`, завершение хода с расходом токенов — `turn.completed`.
+- **Результат.** Флаг `-o файл` сохраняет финальное сообщение, а `--output-schema schema.json` задаёт формат ответа по JSON Schema.
+- **История и настройки.** `--ephemeral` не сохраняет файлы сессии. `--ignore-user-config` пропускает пользовательский `config.toml`, но авторизация продолжает использовать `CODEX_HOME`. `--ignore-rules` пропускает пользовательские и проектные файлы `.rules`.
+- **Рабочий каталог.** Для запуска вне репозитория есть флаг `--skip-git-repo-check`.
+- **Продолжение.** Команда `codex exec resume --last "дальше"` продолжает последнюю сессию. Вместо `--last` можно передать ID. Команда `codex exec fork <ID>` создаёт копию.
 
-**Ключ в CI.** Задайте `CODEX_API_KEY=... codex exec ...` только для самого вызова. Не кладите его в переменные всего job, где запускается код из репозитория. Для GitHub есть готовое действие `openai/codex-action@v1`.
+**Что появилось в 0.180.0.** В локальном `exec` можно отдельно задать глубину рассуждения (`--effort high`), подробность ответа (`--verbosity low`) и формат краткого резюме рассуждений (`--reasoning-summary concise`). Для `codex review` эти флаги тоже доступны. Стандартные варианты ревью — `--uncommitted`, `--base main` или `--commit <sha>`.
+
+<details><summary>Разовая проверка изменений вне индекса Git в Bash</summary>
+
+```bash
+git diff | codex exec --sandbox read-only --effort high --web-search disabled --no-read-memories --ephemeral "Перечисли риски в переданном диффе."
+```
+
+</details>
+
+Здесь `--web-search disabled` отключает встроенный поиск, `--no-read-memories` пропускает чтение памяти, `--ephemeral` управляет сохранением сессии. Перед отправкой проверьте дифф на секреты. Для изменений в индексе используйте `git diff --cached`.
+
+> **Доверие к репозиторию.** Флаг `--trust` сохраняет доверие к проекту и для следующих запусков, даже вместе с `--ephemeral`. Проект может содержать команды запуска MCP и хуки. Перед выдачей доверия изучите их.
+
+**Ключ в CI.** Передавайте `CODEX_API_KEY` только шагу, который вызывает `codex exec`. Другим шагам, где выполняется код из репозитория, ключ не требуется. Для GitHub доступно действие `openai/codex-action@v1`.
 
 ### Codex из своего кода
 
-Пример: передать `git diff` в Codex и получить найденные проблемы. Codex работает только на чтение (`--sandbox read-only`) и не сохраняет сессию (`--ephemeral`). Запуск — `git diff | <программа>`. Все версии проверены на подставном `codex`: аргументы, stdin, код ошибки, вход на 400 КБ без зависаний.
+Все шесть вариантов передают `git diff` в `codex exec` с параметрами `--sandbox read-only` и `--ephemeral`. Для проверки примеров использовался локальный имитатор Responses API. Он подтверждает передачу диффа и получение ответа. Качество ревью зависит от подключённой модели.
 
 <details><summary>☕ Java 11+ — CodexReview.java (только стандартная библиотека)</summary>
 
@@ -509,14 +548,13 @@ git diff | timeout 10m codex exec --sandbox read-only --ephemeral "$prompt"
 | `/compact`, `/clear`, `/model`, `/init`, `/mcp`, `/review` | те же команды |
 | `/btw` | `/side` (алиас `/btw`) |
 
-Перенести настройки, проекты и до 50 чатов за последние 30 дней из Claude Code или Cursor — команда `/import` в локальной сессии Codex. Исходная настройка при этом не меняется.
+Команда `/import` предлагает настройки, проект и до 50 чатов за последние 30 дней из Claude Code или Cursor. При работе через фоновый сервер импорт выполняется на машине этого сервера.
 
 ## 💡 Итог
 
-- Открытый (Apache-2.0) агент на Rust с настоящей песочницей ОС: по умолчанию сеть выключена, запись ограничена рабочим каталогом, а `.git` защищён даже там.
-- Работает от подписки ChatGPT (с Plus за $20) или от API-ключа; на Linux нужен `bubblewrap`. Для Gentoo есть пакеты в `gentoo-zh`, для Arch — в `extra`.
-- Хорошо встраивается в скрипты: `codex exec` пишет в stdout только ответ, умеет JSONL и JSON Schema, по умолчанию работает только на чтение.
-- Кто знаком с Claude Code, освоится быстро: те же идеи (инструкции проекта, скиллы, субагенты, хуки, MCP) под другими именами, а `/import` переносит настройки.
+- В начале сессии сверьте `/status`, особенно рабочие каталоги и получателя запросов на одобрение. Для ручного подтверждения в `workspace-write` явно задайте `approvals_reviewer = "user"`.
+- Перед автоматизацией проверьте `codex exec --help`. Для разбора диффа обычно хватает чтения. Заранее выберите, нужны ли веб-поиск, память и сохранение сессии.
+- При переходе с Claude Code начните с `/import` и проверьте, какие инструкции загружаются из `AGENTS.md`.
 
 ## 🔗 Ссылки
 
