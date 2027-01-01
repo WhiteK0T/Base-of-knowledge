@@ -184,6 +184,6 @@ ssh admin@<IP-роутера> "/opt/bin/tcpdump -n -i br0 -U -w - 'not port 22'"
 
 - Пост: канал [CodeGuard: PySec Edition](https://t.me/+3X56uL4A-UM3Njgy)
 - man: [tcpdump(1)](https://www.tcpdump.org/manpages/tcpdump.1.html) · [pcap-filter(7)](https://www.tcpdump.org/manpages/pcap-filter.7.html)
-- Связанные: [lsof (открытые сокеты и порты)](lsof.md) · [strace](strace.md) · [cURL](curl.md) · [NetWatch — сетевая форензика в терминале](../../Network/NetWatch.md) · [Netcat](../../Network/Net%20Cat.md)
+- Связанные: [lsof (открытые сокеты и порты)](lsof.md) · [strace](strace.md) · [cURL](curl.md) · [NetWatch — сетевая форензика в терминале](../../Network/NetWatch.md) · [Netcat](../../Network/Net%20Cat.md) · [ProxyBridge — как проверить маршрут TCP, UDP и DNS](../../Network/ProxyBridge%20%E2%80%94%20%D0%BF%D1%80%D0%BE%D0%BA%D1%81%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%82%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9%2C%20SOCKS5%2C%20HTTP%20%D0%B8%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8.md)
 
 #tcpdump #Linux #Сеть #Безопасность #DFIR #Диагностика #Шпаргалка
