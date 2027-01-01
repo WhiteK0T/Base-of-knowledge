@@ -51,7 +51,7 @@ tags:
 | **Windows 7+ / 10 1809+ / 11** | ✅ Целевая ОС (x86 / x86_64 / ARM64). Учитывай нюанс HVCI выше |
 | **Gentoo** (основная) | **N/A** — это Windows-фаервол. На Linux ту же задачу решают **nftables/iptables**, а «per-app GUI как Fort/Little Snitch» — это **OpenSnitch** (аналог: спрашивает по каждому исходящему соединению приложения) |
 | **Debian / Ubuntu / Arch** | **N/A** — см. выше: nftables + OpenSnitch/Douane для per-app |
-| **Entware / RT-AX56U** | **N/A** — на роутере фильтрация делается его прошивкой/iptables; Fort тут ни при чём. Сетевую блокировку рекламы/телеметрии на уровне сети закрывает [Pi-hole](../Apps/Pi-hole%20%E2%80%94%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%BE%D0%B9%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B%20%D0%B8%20%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D0%B8%20%28DNS-sinkhole%29.md) |
+| **Entware / RT-AX56U** | **N/A** — на роутере фильтрация делается его прошивкой/iptables; Fort тут ни при чём. Сетевую блокировку рекламы/телеметрии на уровне сети закрывает [Pi-hole](../Network/DNS/Pi-hole%20%E2%80%94%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%BE%D0%B9%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B%20%D0%B8%20%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D0%B8%20%28DNS-sinkhole%29.md) |
 
 ## 🔗 Ссылки
 

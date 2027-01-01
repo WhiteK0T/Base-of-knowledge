@@ -40,7 +40,7 @@ tags:
 > - **Только Chrome, ставится распакованным** (developer mode «Load unpacked») — **нет** авто-обновлений и проверки Web Store; ты загружаешь сырой код. Перед установкой просмотри код/сделай аудит сам.
 
 > [!tip] Реальная польза — режим Detect
-> Самое ценное здесь — **образовательный** Detect: наглядно видеть, **кто и какие API** дёргает для отпечатка на конкретном сайте. Как учебный «рентген» фингерпринтинга — отлично. Как «щит от всей слежки» — нет: для защиты надёжнее **Tor Browser** (анонимность), **Brave**/**Firefox RFP** (повседневно) + **uBlock Origin** и [Pi-hole](../Pi-hole%20%E2%80%94%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%BE%D0%B9%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B%20%D0%B8%20%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D0%B8%20%28DNS-sinkhole%29.md).
+> Самое ценное здесь — **образовательный** Detect: наглядно видеть, **кто и какие API** дёргает для отпечатка на конкретном сайте. Как учебный «рентген» фингерпринтинга — отлично. Как «щит от всей слежки» — нет: для защиты надёжнее **Tor Browser** (анонимность), **Brave**/**Firefox RFP** (повседневно) + **uBlock Origin** и [Pi-hole](../../Network/DNS/Pi-hole%20%E2%80%94%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%BE%D0%B9%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B%20%D0%B8%20%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D0%B8%20%28DNS-sinkhole%29.md).
 
 ## 💻 Как это ложится на твои системы
 
@@ -65,6 +65,6 @@ tags:
 - Репозиторий: [github.com/mr-r3b00t/fingerprintdetector](https://github.com/mr-r3b00t/fingerprintdetector) (проприетарный, тест-билд)
 - Проверить свой отпечаток: [coveryourtracks.eff.org](https://coveryourtracks.eff.org/) (бывш. Panopticlick) · [amiunique.org](https://amiunique.org/)
 - Источник новости: [@bugnotfeature](https://t.me/bugnotfeature/26146)
-- Связанные: [Pi-hole (сетевой блокировщик рекламы и телеметрии)](../Pi-hole%20%E2%80%94%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%BE%D0%B9%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B%20%D0%B8%20%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D0%B8%20%28DNS-sinkhole%29.md) · [Tampermonkey (менеджер юзерскриптов)](Tampermonkey%20%E2%80%94%20%D0%BC%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80%20%D1%8E%D0%B7%D0%B5%D1%80%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B2.md)
+- Связанные: [Pi-hole (сетевой блокировщик рекламы и телеметрии)](../../Network/DNS/Pi-hole%20%E2%80%94%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%BE%D0%B9%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B%20%D0%B8%20%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D0%B8%20%28DNS-sinkhole%29.md) · [Tampermonkey (менеджер юзерскриптов)](Tampermonkey%20%E2%80%94%20%D0%BC%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80%20%D1%8E%D0%B7%D0%B5%D1%80%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B2.md)
 
 #BrowserExtension #Приватность #Fingerprinting #AntiTracking #Chrome #JavaScript

@@ -211,7 +211,7 @@ apachectl configtest && systemctl reload apache2   # Gentoo: rc-service apache2 
 - **Cloudflare-прокси (оранжевое облако)**: сертификат на origin всё равно нужен (mode **Full/Full strict**); HTTP-01 через прокси может мешать — надёжнее **DNS-01** или Cloudflare Origin CA.
 - **Права на `privkey.pem`** — ключ должен быть `600`/`640` и недоступен посторонним; веб-сервер читает его от root на старте.
 - **Wildcard только через DNS-01** — HTTP-01 wildcard не умеет.
-- Если DNS-01 не проходит, сравни TXT для `_acme-challenge` через [dnsglobe](../dnsglobe%20%E2%80%94%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20DNS-%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B5%D0%B9%20%D0%B2%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B5.md). Среди ответов должно быть значение текущей проверки.
+- Если DNS-01 не проходит, сравни TXT для `_acme-challenge` через [dnsglobe](../DNS/dnsglobe%20%E2%80%94%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20DNS-%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B5%D0%B9%20%D0%B2%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B5.md). Среди ответов должно быть значение текущей проверки.
 
 ## 🔗 Ссылки
 

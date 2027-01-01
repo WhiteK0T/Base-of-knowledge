@@ -130,13 +130,14 @@ curl -sSL https://install.pi-hole.net | bash
 - Хочешь **одним устройством** очистить от рекламы/телеметрии всю домашнюю сеть, включая ТВ и IoT, которые иначе не настроить.
 - Есть всегда-включённый сервер/Raspberry Pi/NAS под контейнер.
 - Нужна **видимость**, кто и куда «звонит домой» (статистика запросов).
-- Для приватного поиска в пару — [SearXNG](SearXNG.md) (self-hosted метапоисковик).
+- Для приватного поиска в пару — [SearXNG](../../Apps/SearXNG.md) (self-hosted метапоисковик).
 
 ## 🔗 Ссылки
 
 - Сайт/доки: [pi-hole.net](https://pi-hole.net) · Docker: [github.com/pi-hole/docker-pi-hole](https://github.com/pi-hole/docker-pi-hole)
 - Источник новости: [@bugnotfeature](https://t.me/bugnotfeature/25815)
-- Связанные: [SearXNG — приватный метапоиск](SearXNG.md)
-- [dnsglobe](../Network/dnsglobe%20%E2%80%94%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20DNS-%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B5%D0%B9%20%D0%B2%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B5.md) — как сравнить ответ Pi-hole с ответами других резолверов для публичного домена.
+- Связанные: [SearXNG — приватный метапоиск](../../Apps/SearXNG.md)
+- [1Hosts](1Hosts%20%E2%80%94%20DNS-%D0%B1%D0%BB%D0%BE%D0%BA%D0%BB%D0%B8%D1%81%D1%82%D1%8B%20%D0%BF%D1%80%D0%BE%D1%82%D0%B8%D0%B2%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B%2C%20%D1%82%D1%80%D0%B5%D0%BA%D0%B5%D1%80%D0%BE%D0%B2%20%D0%B8%20malware%20%28Lite-Xtra%2C%20Pi-hole-AdGuard%20Home%29.md) — списки блокировки Lite и Xtra для Pi-hole.
+- [dnsglobe](dnsglobe%20%E2%80%94%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20DNS-%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B5%D0%B9%20%D0%B2%20%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B5.md) — как сравнить ответ Pi-hole с ответами других резолверов для публичного домена.
 
 #Pi-hole #DNS #AdBlock #Network #Docker #SelfHosted
