@@ -135,7 +135,8 @@ Karma — когда нужно разобрать прошлые сессии �
 - Репозиторий: https://github.com/JayantDevkar/claude-code-karma
 - Пошаговая установка: https://github.com/JayantDevkar/claude-code-karma/blob/main/SETUP.md
 - Исходный пост: https://t.me/open_source_friend/5905
+- [AIUsage — квоты Claude Code и Codex, расходы на API и статистика MCP на macOS](AIUsage%20%E2%80%94%20%D0%BA%D0%B2%D0%BE%D1%82%D1%8B%2C%20%D1%82%D0%BE%D0%BA%D0%B5%D0%BD%D1%8B%20%D0%B8%20%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B4%D1%8B%20Claude%20Code%20%D0%B8%20Codex%20%D0%BD%D0%B0%20macOS.md)
 
-Связанные заметки: [Claude Code — гайд](../Claude/Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md), [Claude Code — кэш промптов](../Claude/Claude%20Code%20%E2%80%94%20%D0%BA%D1%8D%D1%88%20%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D0%BE%D0%B2%20%28TTL%205%20%D0%BC%D0%B8%D0%BD%D1%83%D1%82%20%D0%B8%201%20%D1%87%D0%B0%D1%81%2C%20subagentPromptCacheTtl%2C%20%D1%87%D1%82%D0%BE%20%D1%81%D0%B1%D1%80%D0%B0%D1%81%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BA%D1%8D%D1%88%29.md).
+Связанные заметки: [Claude Code — гайд](../Agents/Claude/Claude%20Code%20%E2%80%94%20%D0%B3%D0%B0%D0%B9%D0%B4.md), [Claude Code — кэш промптов](../Agents/Claude/Claude%20Code%20%E2%80%94%20%D0%BA%D1%8D%D1%88%20%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D0%BE%D0%B2%20%28TTL%205%20%D0%BC%D0%B8%D0%BD%D1%83%D1%82%20%D0%B8%201%20%D1%87%D0%B0%D1%81%2C%20subagentPromptCacheTtl%2C%20%D1%87%D1%82%D0%BE%20%D1%81%D0%B1%D1%80%D0%B0%D1%81%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BA%D1%8D%D1%88%29.md).
 
 #AI #Claude_Code #Мониторинг #Hooks #SelfHosted
